@@ -25,7 +25,7 @@ for p in out.rglob('*.css'):
 # Node project sources only; no dependencies, research notebooks, or obsolete prototypes.
 files=[]
 for folder in ['netlify','src','public','scripts','docs/website','content/books','content/series','content/authors','content/editions','content/assets','content/journal','content/settings','content/lines','content/coloring-books','content/features','content/excerpts','content/events','content/reviews']:
- files += [p for p in (root/folder).rglob('*') if p.is_file() and (folder!='scripts' or p.name in ['check-content.mjs','check-site.mjs','create-cms-config.py','package-preview.py'])]
+ files += [p for p in (root/folder).rglob('*') if p.is_file() and (folder!='scripts' or p.name in ['check-content.mjs','check-site.mjs','create-cms-config.py','package-preview.py','prepare-taas-download.mjs','taas-download.mjs'])]
 files += [root/'content/approval'/name for name in ['catalog.schema.json','catalog.draft.json']]
 files += [root/name for name in ['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','astro.config.mjs','netlify.toml','.gitignore','.env.example','README.md']]
 files=[p for p in files if p.is_file() and p.suffix not in ['.pyc'] and '__pycache__' not in p.parts]
