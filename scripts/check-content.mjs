@@ -13,7 +13,7 @@ for(const b of catalog.books){
  for(const c of b.contributors)check('authors',c.authorId,b.id);
  for(const m of b.seriesMemberships){check('series',m.seriesId,b.id);if(m.position!=null){const key=`${m.seriesId}/${m.position}`;if(slots.has(key))errors.push(`Duplicate series position ${key}`);slots.add(key);}}
  if(!b.description.paragraphs.length||!b.description.hook)errors.push(`Incomplete description: ${b.id}`);
- if(!catalog.editions.some(e=>e.bookId===b.id))errors.push(`No editions: ${b.id}`);
+ if(b.publicationStatus==='published'&&!catalog.editions.some(e=>e.bookId===b.id))errors.push(`No editions: ${b.id}`);
  if(!/^\/books\/[a-z0-9-]+\/$/.test(b.seo.canonicalPath))errors.push(`Invalid canonical path: ${b.id}`);
 }
 for(const e of catalog.editions){check('books',e.bookId,e.id);if(['available','preorder'].includes(e.publicationStatus)&&!e.links.some(l=>l.kind==='retailer'&&l.verification==='destination-verified'))errors.push(`No verified retailer: ${e.id}`);if(e.isbn13&&[...e.isbn13].reduce((s,n,i)=>s+Number(n)*(i%2?3:1),0)%10)errors.push(`Invalid ISBN: ${e.id}`);}

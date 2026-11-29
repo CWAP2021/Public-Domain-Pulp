@@ -13,3 +13,7 @@
   from = "/my-blue-heaven"
   to = "/books/my-blue-heaven/"
   status = 301
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

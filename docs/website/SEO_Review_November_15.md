@@ -1,0 +1,7 @@
+# SEO review — November 15, 2026
+
+Publisher explicitly authorized search optimization and indexing of the existing public website. Search indexing now has its own searchIndexingEnabled setting; older launch/editorial/rights/privacy records have not been altered or certified. The optional --launch/PDP_PRODUCTION approval audit remains intact. Standard production builds allow indexing. Netlify deploy-preview and branch-deploy contexts are noindex and block crawling. Portable local previews are rewritten to noindex.
+
+Canonical URLs, sitemap routes, page titles/descriptions, H1s, image attributes, local links and parsed structured data checked. Duplicate publisher suffix in book SEO titles fixed. Homepage metadata mentions books and free serials; series summaries use actual catalog titles. 404, signup and contact confirmation remain noindex and outside sitemap. No fabricated review averages, prices or rich-result claims. Cover-based social previews retained.
+
+Upload PublicDomainPulp_Netlify.zip to the existing Netlify production site. This package enables indexing and removes the publisher-preview banner. Then verify public robots.txt and page metadata, and submit https://publicdomainpulp.net/sitemap.xml in Google Search Console. Google determines whether and when pages are indexed. Live HTTP headers/robots, Search Console ownership, real-device Core Web Vitals and actual social-card rendering were not verified in this session. The web fetch of the live robots URL was unavailable. No ranking guarantee.

@@ -1,0 +1,27 @@
+{
+  "id": "the-magic-library-club",
+  "name": "The Magic Library Club",
+  "aliases": [],
+  "slug": "the-magic-library-club",
+  "publishingLineId": "childrens-imprint",
+  "description": "In Millford, Illinois, an ordinary summer library club leads four children beyond the shelves they know. Mr. Bridger’s green door opens onto a remarkable collection, where old literary wonders can cause entirely new trouble.",
+  "genreLabels": [
+    "Children’s fiction",
+    "Fantasy adventure"
+  ],
+  "recommendedStartingBookId": "the-hottest-day-of-the-year",
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28."
+  },
+  "sourceIds": [
+    "hottest-day-manuscript"
+  ],
+  "publicationOrder": [
+    "the-hottest-day-of-the-year"
+  ],
+  "storyChronology": [],
+  "visualTheme": "forest"
+}

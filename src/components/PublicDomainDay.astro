@@ -1,0 +1,4 @@
+---
+import event from '../../content/events/public-domain-day-2027.json';
+---
+<section class="section wrap top-border celebration" id="public-domain-day" aria-labelledby="public-domain-day-heading"><p class="eyebrow"><time datetime={event.date}>January 1, 2027</time> · Stay tuned</p><h2 id="public-domain-day-heading">{event.title}</h2><p class="large-copy">{event.introduction}</p><div class="celebration-grid">{event.highlights.map(item=><article><h3>{item.title}</h3><p>{item.description}</p><a class="text-link" href={item.url}>{item.label} ↗</a></article>)}</div><p class="celebration-updates"><a class="button" href="/community/#subscribe">Get celebration news by email →</a></p><p class="fine">Before the new year: <a href="/books/catalina/">Catalina</a>, the third Sailor &amp; the Showgirl novel, is scheduled for December 10, 2026.</p></section>

@@ -1,0 +1,6 @@
+---
+import {books,publishingLines} from '../data/catalog';
+const book=books.find(b=>b.id==='the-hottest-day-of-the-year')!;
+const line=publishingLines.find(l=>l.id==='childrens-imprint')!;
+---
+<section class="section wrap top-border"><p class="eyebrow">Public Domain Pulp for Kids</p><div class="two-column"><div><h2>Open a book.<br/>Find a bigger world.</h2><p>{line.description} Four children, a small-town library, and adventures far beyond its shelves.</p><p><em>The Hottest Day of the Year</em> is launching on Amazon Kindle and in paperback.</p><a class="button" href="/imprints/childrens-imprint/">Explore children’s books →</a></div><a href={`/books/${book.slug}/`}><img src={book.cover!} width={book.coverWidth} height={book.coverHeight} alt={`${book.title} cover`} loading="lazy" style="max-width:320px"/></a></div></section>

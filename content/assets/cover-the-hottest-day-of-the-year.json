@@ -1,0 +1,19 @@
+{
+  "id": "cover-the-hottest-day-of-the-year",
+  "path": "/covers/the-hottest-day-of-the-year.webp",
+  "kind": "cover",
+  "width": 1200,
+  "height": 1920,
+  "alt": "The Hottest Day of the Year by K. V. Stendhal, a Magic Library Club adventure; four children discover a magical library with a sand-fairy.",
+  "credit": null,
+  "rightsStatus": "pending",
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28."
+  },
+  "sourceIds": [
+    "publisher-assets-oct-28"
+  ]
+}

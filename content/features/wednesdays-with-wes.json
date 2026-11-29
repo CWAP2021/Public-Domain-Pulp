@@ -1,0 +1,57 @@
+{
+  "id": "wednesdays-with-wes",
+  "title": "A Good Man to Know",
+  "schedule": "Wednesdays with Wes",
+  "description": "A historical crime novella featuring Hal Wagner, by Wes Hamilton, serialized in eight parts through Wednesdays with Wes. All episodes are free to read until January 1, 2027.",
+  "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-five",
+  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026.",
+  "status": "ongoing",
+  "launchDate": "2026-10-28",
+  "launchTime": null,
+  "launchTimezone": null,
+  "authorId": "wes-hamilton",
+  "latestEpisode": 5,
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Where River Meets Rail",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-1",
+      "date": "2026-10-28",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 2,
+      "title": "You Have My Word",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-two",
+      "date": "2026-11-04",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 3,
+      "title": "For the Record",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-three",
+      "date": "2026-11-11",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 4,
+      "title": "In a Sentimental Mood",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-four",
+      "date": "2026-11-18",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 5,
+      "title": "A Window in the Kitchen",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-five",
+      "date": "2026-11-25",
+      "accessLabel": "Free to read until January 1, 2027"
+    }
+  ],
+  "collectionAnnouncement": "A Good Man to Know: Tales from Calder City, the novella by Wes Hamilton, will be a free complete EPUB on PublicDomainPulp.net from December 15 until January 1. Afterward, the Amazon edition will be 99 cents. Follow the free serial installments as they appear.",
+  "seriesLabel": "Tales from Calder City",
+  "promoImage": "/covers/a-good-man-to-know-promo.webp",
+  "promoImageAlt": "A Good Man to Know: Tales from Calder City by Wes Hamilton. Promotional art advertising a 99-cent Kindle price.",
+  "promoImageWidth": 800,
+  "promoImageHeight": 1280
+}

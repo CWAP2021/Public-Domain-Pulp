@@ -14,6 +14,7 @@ def relative_url(url,current):
  return rel+('?' +query if querysep else '')+('#'+hashpart if sep else '')
 for p in out.rglob('*.html'):
  s=p.read_text()
+ s=re.sub(r'(<meta name="robots" content=")[^"]*(")',r'\1noindex,nofollow\2',s)
  # Local-file previews cannot reliably display third-party subscription frames.
  # Keep the hosted site's native form; give the portable preview a usable link.
  s=re.sub(r'<iframe\b[^>]*src="https://publicdomainpulppress\.substack\.com/embed"[^>]*>\s*</iframe>', '<div style="padding:28px;border:1px solid #c5a880;border-radius:3px;margin-bottom:18px"><p style="margin-bottom:18px">Get new books, sample chapters, and news from Public Domain Pulp.</p><a class="button" href="https://substack.com/@publicdomainpulppress">Subscribe on Substack ↗</a></div>', s)
@@ -23,7 +24,7 @@ for p in out.rglob('*.css'):
  s=p.read_text();s=re.sub(r'url\(([\"\x27]?)(/[^)\"\x27]+)\1\)',lambda m:'url('+m[1]+relative_url(m[2],p)+m[1]+')',s);p.write_text(s)
 # Node project sources only; no dependencies, research notebooks, or obsolete prototypes.
 files=[]
-for folder in ['src','public','scripts','docs/website','content/books','content/series','content/authors','content/editions','content/assets','content/journal','content/settings','content/lines']:
+for folder in ['netlify','src','public','scripts','docs/website','content/books','content/series','content/authors','content/editions','content/assets','content/journal','content/settings','content/lines','content/coloring-books','content/features','content/excerpts','content/events','content/reviews']:
  files += [p for p in (root/folder).rglob('*') if p.is_file() and (folder!='scripts' or p.name in ['check-content.mjs','check-site.mjs','create-cms-config.py','package-preview.py'])]
 files += [root/'content/approval'/name for name in ['catalog.schema.json','catalog.draft.json']]
 files += [root/name for name in ['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','astro.config.mjs','netlify.toml','.gitignore','.env.example','README.md']]

@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import {friends} from '../../content/settings/friends.json';
+---
+<Layout title="Friends of Public Domain Pulp" description="Meet friends of Public Domain Pulp, starting with Public Domain Super Heroes. Explore more stories and familiar characters finding new adventures."><header class="page-intro wrap"><p class="eyebrow">More to discover</p><h1>Friends of<br/>Public Domain Pulp.</h1><p>The public domain gives us plenty to share. Here are friends whose work we’d like you to discover.</p></header><section class="section wrap" aria-label="Friends">{friends.map(friend=><article class="friend-card"><h2><a href={friend.url}>{friend.name} ↗</a></h2><p>{friend.description}</p><a class="button outline" href={friend.url}>Visit {friend.name} ↗</a></article>)}</section><Newsletter/></Layout>
+<style>.friend-card{max-width:800px;border-top:3px solid var(--red);padding-top:28px}.friend-card h2{font-size:clamp(30px,4vw,44px)}</style>

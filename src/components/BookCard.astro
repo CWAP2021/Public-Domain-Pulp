@@ -1,9 +1,11 @@
 ---
 import {seriesFor,statusLabel,type Book} from '../data/catalog';
 const {book,priority=false}=Astro.props as {book:Book,priority?:boolean};
+const releaseDate=book.status!=='available'?book.editions.find((e:any)=>e.publicationDate)?.publicationDate:null;
+const formattedRelease=releaseDate?new Date(releaseDate+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}):null;
 ---
 <article class="book-card">
- <a class="cover-link" href={`/books/${book.slug}/`} aria-label={`Explore ${book.title}`}><img src={book.cover!} alt="" width={book.coverWidth} height={book.coverHeight} loading={priority?'eager':'lazy'} decoding="async"/></a>
+ <a class="cover-link" href={`/books/${book.slug}/`} aria-label={`Explore ${book.title}`}>{book.cover?<img src={book.cover} alt="" width={book.coverWidth} height={book.coverHeight} loading={priority?'eager':'lazy'} decoding="async"/>:<span class="book-title-panel"><span>Calder City / Book {book.order}</span><strong>{book.title}</strong><span>{book.author}</span></span>}</a>
  <div class="book-meta"><span class:list={['status',book.status]}>{statusLabel(book.status)}</span><span>{seriesFor(book.seriesId).name} · {book.order}</span></div>
- <h3><a href={`/books/${book.slug}/`}>{book.title}</a></h3><p class="byline">{book.author}</p><p class="card-hook">{book.catalogTeaser}</p>
+ <h3><a href={`/books/${book.slug}/`}>{book.title}</a></h3><p class="byline">{book.author}</p>{releaseDate&&<p class="fine">Coming <time datetime={releaseDate}>{formattedRelease}</time></p>}<p class="card-hook">{book.catalogTeaser}</p>
 </article>

@@ -1,0 +1,149 @@
+{
+  "characters": [
+    {
+      "id": "betty-boop",
+      "name": "Betty Boop",
+      "aliases": [],
+      "bookIds": [
+        "my-blue-heaven",
+        "twenty-five-dollars-a-night",
+        "catalina"
+      ],
+      "description": "Betty’s voice, ambitions, nightclub work, and romantic decisions drive The Sailor & the Showgirl. Read her adventures with Popeye, or begin the free Sundays with Samara serial."
+    },
+    {
+      "id": "popeye",
+      "name": "Popeye",
+      "aliases": [
+        "Pop-Eye"
+      ],
+      "bookIds": [
+        "my-blue-heaven",
+        "twenty-five-dollars-a-night",
+        "catalina"
+      ],
+      "description": "A sailor with a living to earn and feelings he often expresses by fixing things. Popeye joins Betty Boop in waterfront romance, comedy, and crime in The Sailor & the Showgirl."
+    },
+    {
+      "id": "jane-porter",
+      "name": "Jane Porter",
+      "aliases": [],
+      "bookIds": [
+        "tomorrow",
+        "the-man-from-africa",
+        "a-wilder-tomorrow"
+      ],
+      "description": "Jane builds a life six centuries beyond the world she knew. The complete Jane trilogy follows her work, relationships, and choices in a future Baltimore and beyond."
+    },
+    {
+      "id": "tarzan",
+      "name": "Tarzan",
+      "aliases": [],
+      "bookIds": [
+        "tomorrow",
+        "the-man-from-africa",
+        "a-wilder-tomorrow"
+      ],
+      "description": "Tarzan crosses time to find Jane Porter in The Man from Africa. Reunion and his growing influence in the future continue through A Wilder Tomorrow."
+    },
+    {
+      "id": "dick-tracy",
+      "name": "Dick Tracy",
+      "aliases": [],
+      "bookIds": [
+        "familiar-faces-dirty-business",
+        "the-night-has-rules",
+        "public-enemy-number-one"
+      ],
+      "description": "Evidence matters to Dick Tracy, even when Calder City’s powerful would rather lose it. Follow his investigations through the Calder City novels, including the forthcoming Public Enemy Number One."
+    },
+    {
+      "id": "nancy-drew",
+      "name": "Nancy Drew",
+      "aliases": [],
+      "bookIds": [
+        "familiar-faces-dirty-business",
+        "the-night-has-rules",
+        "public-enemy-number-one"
+      ],
+      "description": "Nancy earns her living asking questions in these adult noir reinterpretations. Private arrangements, frightened witnesses, and powerful interests draw her into Calder City’s investigations."
+    },
+    {
+      "id": "the-shadow",
+      "name": "The Shadow",
+      "aliases": [
+        "Grant Ellis"
+      ],
+      "bookIds": [
+        "familiar-faces-dirty-business",
+        "the-night-has-rules",
+        "public-enemy-number-one"
+      ],
+      "description": "Grant Ellis, the Shadow, works by rules that do not always satisfy Dick Tracy. Gangland killings and competing methods bring him into conflict with the Spider in The Night Has Rules."
+    },
+    {
+      "id": "fu-manchu",
+      "name": "Fu-Manchu",
+      "aliases": [
+        "Dr. Fu Manchu"
+      ],
+      "bookIds": [
+        "public-enemy-number-one"
+      ],
+      "description": "Dr. Fu Manchu’s connections reach into parts of Calder City the police scarcely understand in the forthcoming third novel, Public Enemy Number One."
+    },
+    {
+      "id": "blondie-bumstead",
+      "name": "Blondie Bumstead",
+      "aliases": [],
+      "bookIds": [
+        "familiar-faces-dirty-business",
+        "the-night-has-rules"
+      ],
+      "description": "Blondie understands the social arrangements of Calder City—and what people reveal to a woman they consider decorative. Find her in Familiar Faces, Dirty Business and The Night Has Rules."
+    },
+    {
+      "id": "the-spider",
+      "name": "The Spider",
+      "aliases": [
+        "Richard Wentworth"
+      ],
+      "bookIds": [
+        "the-night-has-rules"
+      ],
+      "description": "Richard Wentworth’s methods bring the Spider into conflict with the Shadow in The Night Has Rules, where the pursuit of criminals raises questions about both men’s choices."
+    },
+    {
+      "id": "nita-van-sloan",
+      "name": "Nita Van Sloan",
+      "aliases": [],
+      "bookIds": [
+        "the-night-has-rules"
+      ],
+      "description": "Nita Van Sloan and Richard Wentworth are doing their own work in The Night Has Rules, the second Calder City novel."
+    },
+    {
+      "id": "bluto",
+      "name": "Bluto",
+      "aliases": [
+        "Frank Bluto"
+      ],
+      "bookIds": [
+        "twenty-five-dollars-a-night",
+        "my-blue-heaven"
+      ],
+      "description": "Frank Bluto’s Meridian nightclub is part of Betty Boop’s working world. In Twenty-Five Dollars a Night, his offer to pay Betty for listening becomes dangerous business."
+    },
+    {
+      "id": "psammead",
+      "name": "The Psammead",
+      "aliases": [
+        "Sam"
+      ],
+      "bookIds": [
+        "the-hottest-day-of-the-year"
+      ],
+      "description": "Sam, E. Nesbit’s opinionated, wish-granting Psammead, appears in The Hottest Day of the Year, the forthcoming first Magic Library Club adventure for young readers."
+    }
+  ]
+}

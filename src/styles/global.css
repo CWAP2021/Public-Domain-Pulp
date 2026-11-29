@@ -9,3 +9,15 @@
 .hero-signup{margin-top:30px;max-width:480px}.hero-signup .eyebrow{margin-bottom:10px}.hero-signup iframe{height:340px}.hero-signup .signup-fallback{color:var(--muted)}
 
 .header-subscribe{display:none}@media(max-width:959px){.header-subscribe{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;margin-left:auto}.site-header{gap:12px}.menu-button:not([hidden]){font-size:14px;gap:8px;padding:9px 12px}}@media(max-width:650px){.book-detail-copy{display:contents}.book-heading{order:0;width:100%}.book-detail-art{order:1}.book-story{order:2;width:100%}}
+
+.book-title-panel{display:flex;flex-direction:column;gap:24px;justify-content:center;min-height:300px;padding:28px;background:#142331;color:#f4f1ea;text-align:center}.book-title-panel strong{font-family:var(--serif);font-size:clamp(26px,3vw,46px);line-height:1.15}.book-title-panel span{font-size:15px}.book-detail-art .book-title-panel{min-height:430px}
+
+.excerpt-reader{max-width:740px;margin-inline:auto}.excerpt-prose{font-family:var(--serif);font-size:20px;line-height:1.8;padding-top:22px}.excerpt-reader summary{padding:12px 0}.excerpt-prose p{margin:0 0 1.25em}@media(max-width:650px){.excerpt-prose{font-size:18px;line-height:1.75}}
+
+.email-signup{min-width:0;width:100%;max-width:540px}.email-signup iframe{display:block;width:100%;max-width:100%;height:440px;border:0;background:var(--paper);border-radius:3px}.email-signup .signup-fallback{font-size:14px;margin-top:12px}.newsletter .fine,.newsletter .signup-fallback{color:var(--paper)}.hero-signup .email-signup .signup-fallback{color:var(--muted)}@media(max-width:650px){.email-signup iframe,.hero-signup .email-signup iframe,.newsletter .email-signup iframe{height:500px}}
+
+.serial-episodes{padding-left:1.4em}.serial-episodes li{padding:8px 0}.serial-episodes a{overflow-wrap:anywhere}
+
+.trilogy-feature{border-top:3px solid var(--red)}.trilogy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trilogy-feature .section-heading>div{max-width:720px}.trilogy-feature .section-heading p{max-width:650px}@media(max-width:650px){.trilogy-grid{grid-template-columns:1fr}.trilogy-grid .cover-link{height:360px}.trilogy-grid .cover-link img{max-height:330px}}
+
+.celebration{border-top:3px solid var(--red)}.celebration>.large-copy{max-width:850px}.celebration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:32px}.celebration-grid article{border-top:1px solid var(--line);padding-top:24px}.celebration-updates{margin-top:36px}@media(max-width:650px){.celebration-grid{grid-template-columns:1fr;gap:28px}}

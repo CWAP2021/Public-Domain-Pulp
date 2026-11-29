@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BookCard from '../../components/BookCard.astro';
+import {publishingLines,series,books} from '../../data/catalog';
+export function getStaticPaths(){return publishingLines.map(line=>({params:{slug:line.slug},props:{line}}));}
+const {line}=Astro.props;const ids=series.filter(s=>s.publishingLineId===line.id).map(s=>s.id);const titles=books.filter(b=>ids.includes(b.seriesId));
+---
+<Layout title="Children’s Books" description={line.description}><header class="page-intro wrap"><p class="eyebrow">Public Domain Pulp for Kids</p><h1>Adventures beyond<br/><em>the library shelves.</em></h1><p>{line.description} New stories for young readers, where familiar literary wonders find unexpected company.</p></header><section class="section wrap"><h2>The Magic Library Club</h2><p>Meet Becky, Jenny, Danny, and Mark in Millford, Illinois, where Mr. Bridger’s ordinary library has an extraordinary secret.</p><div class="book-grid">{titles.map(book=><BookCard book={book}/>)}</div></section></Layout>

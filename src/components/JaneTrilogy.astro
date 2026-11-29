@@ -1,0 +1,7 @@
+---
+import BookCard from './BookCard.astro';
+import {seriesBooks} from '../data/catalog';
+const titles=seriesBooks('jane-chronicles');
+const allAvailable=titles.length===3&&titles.every(book=>book.status==='available');
+---
+<section class="section wrap trilogy-feature" id="jane-trilogy" aria-labelledby="jane-trilogy-heading"><div class="section-heading"><div><p class="eyebrow">Three novels · Samara Bellingham</p><h2 id="jane-trilogy-heading">The Jane trilogy.</h2><p>{allAvailable?'All three novels are available now. Start with Tomorrow; A Wilder Tomorrow concludes the trilogy.':'Begin Jane Porter’s story with Tomorrow, then follow the series in order.'}</p></div><a class="button" href="/books/tomorrow/">Start with Tomorrow →</a></div><div class="book-grid trilogy-grid">{titles.map(book=><div><BookCard book={book}/>{book.links[0]&&<p style="margin-top:16px"><a class="text-link" href={book.links[0].url}>{book.links[0].label} ↗</a></p>}</div>)}</div><p style="margin-top:28px"><a class="text-link" href="/series/the-jane-chronicles/">Explore the Jane trilogy →</a></p></section>

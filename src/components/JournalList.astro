@@ -1,4 +1,7 @@
 ---
 import {journal} from '../data/catalog';
+const {limit,fictionFirst=false}=Astro.props;
+const ordered=fictionFirst?[...journal.filter(p=>p.contentType==='fiction'),...journal.filter(p=>p.contentType!=='fiction')]:journal;
+const posts=limit?ordered.slice(0,limit):ordered;
 ---
-<div class="journal-grid">{journal.map((post,i)=><article class="journal-card"><div class="journal-number" aria-hidden="true">0{i+1}</div><p class="eyebrow">{post.category}</p><h3><a href={post.url}>{post.title}</a></h3><p>{post.description}</p><div class="journal-bottom"><time datetime={post.date}>{post.label}</time><a href={post.url}>Read on Substack <span aria-hidden="true">↗</span></a></div></article>)}</div>
+<div class="journal-grid">{posts.map((post,i)=><article class="journal-card"><div class="journal-number" aria-hidden="true">0{i+1}</div><p class="eyebrow">{post.category}</p><h3><a href={post.url}>{post.title}</a></h3><p>{post.description}</p>{post.accessLabel&&<p class="fine">{post.accessLabel}</p>}<div class="journal-bottom"><time datetime={post.date}>{post.label}</time><a href={post.url}>Read on Substack <span aria-hidden="true">↗</span></a></div></article>)}</div>

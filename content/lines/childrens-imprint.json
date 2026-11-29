@@ -1,0 +1,12 @@
+{
+  "id": "childrens-imprint",
+  "name": "Children’s imprint",
+  "slug": "childrens-imprint",
+  "description": "Public Domain Pulp for Kids launches December 1, 2026, introducing The Magic Library Club by K. V. Stendhal.",
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28. December 1 launch date supplied by publisher on 2026-11-10."
+  }
+}

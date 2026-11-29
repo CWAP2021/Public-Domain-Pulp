@@ -1,0 +1,46 @@
+{
+  "id": "sundays-with-samara",
+  "title": "There’s Always Another Ship",
+  "schedule": "Sundays with Samara",
+  "description": "A romantic-comedy novella by Samara Bellingham featuring Betty Boop and Pop-Eye, serialized through Sundays with Samara. Set between Twenty-Five Dollars a Night and Catalina, it can also be read on its own. All installments are free to read until January 1, 2027.",
+  "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always-653",
+  "source": "Public Substack Chapter Two inspected November 22, 2026. Publisher confirmed all serials are free. Publisher supplied novella cover November 20, 2026, and 99-cent promotional artwork November 21, 2026. Publisher confirmed the complete EPUB will be free on PublicDomainPulp.net from December 5 through January 1, then 99 cents on Amazon. Chapter Two title, link and publication date verified against the public Substack RSS feed November 22, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026.",
+  "status": "ongoing",
+  "launchDate": "2026-11-15",
+  "launchTime": null,
+  "launchTimezone": null,
+  "authorId": "samara-bellingham",
+  "latestEpisode": 3,
+  "installmentLabel": "Chapter",
+  "episodes": [
+    {
+      "number": 1,
+      "title": "After the Goodbye",
+      "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always",
+      "date": "2026-11-15",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 2,
+      "title": "Another Ship",
+      "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always-585",
+      "date": "2026-11-22",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 3,
+      "title": "The Empty Throne",
+      "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always-653",
+      "date": "2026-11-29",
+      "accessLabel": "Free to read until January 1, 2027"
+    }
+  ],
+  "seriesLabel": "A Sailor and the Showgirl Novella",
+  "promoImage": "/covers/theres-always-another-ship-promo.webp",
+  "promoImageAlt": "There’s Always Another Ship by Samara Bellingham: a sailor looks up at a showgirl in a lit window, with a 99¢ store-price sticker.",
+  "promoImageWidth": 800,
+  "promoImageHeight": 1200,
+  "collectionHeading": "Free EPUB through December 31, 2026",
+  "collectionAnnouncement": "Download There’s Always Another Ship free through December 31, 2026. Kindle and paperback editions are planned for January 1, 2027.",
+  "collectionUrl": "/books/theres-always-another-ship/"
+}

@@ -4,7 +4,7 @@
   "aliases": [],
   "slug": "calder-city",
   "publishingLineId": null,
-  "description": "Nancy Drew earns her living asking questions. Blondie Bumstead knows how to make people answer without noticing. Dick Tracy needs evidence he can use. Kent Allard, the Shadow, works by other rules. In Calder City, their investigations cross private bedrooms, expensive hotels, police offices, and the waterfront, where respectable business and criminal power share more than an address. These are adult noir novels about money, appetite, violence, and the price of finding out.",
+  "description": "Nancy Drew earns her living asking questions. Blondie Bumstead knows how to make people answer without noticing. Dick Tracy needs evidence he can use. Grant Ellis, the Shadow, works by other rules. In Calder City, their investigations cross private bedrooms, expensive hotels, police offices, and the waterfront, where respectable business and criminal power share more than an address. These are adult noir novels about money, appetite, violence, and the price of finding out.",
   "genreLabels": [
     "Crime",
     "Noir"
@@ -24,7 +24,8 @@
   ],
   "publicationOrder": [
     "familiar-faces-dirty-business",
-    "the-night-has-rules"
+    "the-night-has-rules",
+    "public-enemy-number-one"
   ],
   "storyChronology": [],
   "visualTheme": "navy"

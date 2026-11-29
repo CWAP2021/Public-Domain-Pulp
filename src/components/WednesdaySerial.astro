@@ -1,0 +1,16 @@
+---
+import defaultFeature from '../../content/features/wednesdays-with-wes.json';
+const {feature=defaultFeature}=Astro.props;
+const latest=feature.episodes.find((e:any)=>e.number===feature.latestEpisode)!;
+const first=feature.episodes[0];
+const unit=feature.installmentLabel||'Episode';
+---
+<section class="section wrap top-border" id={feature.id} aria-labelledby={`${feature.id}-title`}><div class="serial-copy"><p class="eyebrow">Weekly original fiction</p><p class="serial-free-badge">Free until January 1, 2027</p><h2 id={`${feature.id}-title`}>{feature.schedule}</h2><h3>{feature.title}</h3>{feature.seriesLabel&&<p class="eyebrow">{feature.seriesLabel}</p>}<p>{feature.description}</p><p class="serial-free-note"><strong>Read the serial installments free until January 1, 2027. No paid subscription required during this period.</strong></p><div class="hero-actions"><a class="button" href={latest.url}>Read {unit} {latest.number}: {latest.title} ↗</a>{feature.episodes.length>1&&<a class="text-link" href={first.url}>Start with {unit} One →</a>}</div><ol class="serial-episodes">{feature.episodes.map((episode:any)=><li><a href={episode.url}>{unit} {episode.number}: {episode.title} ↗</a><span class="fine"> · {episode.accessLabel}</span></li>)}</ol>{feature.collectionAnnouncement&&<aside class="serial-collection"><p class="eyebrow">{feature.collectionHeading||'Coming to Kindle & Kindle Unlimited'}</p><p>{feature.collectionAnnouncement}</p>{feature.collectionUrl&&<a class="text-link" href={feature.collectionUrl}>Explore the novella and free EPUB</a>}</aside>}</div>{feature.promoImage&&<a href={first.url} aria-label={`Read ${feature.title} from the beginning on Substack`}><img class="serial-promo" src={feature.promoImage} alt={feature.promoImageAlt} width={feature.promoImageWidth} height={feature.promoImageHeight} loading="lazy"/></a>}</section>
+
+<style>
+.serial-free-badge{display:inline-block;background:#9e2428;color:#fff;padding:8px 16px;font-weight:700;letter-spacing:.04em;margin:0 0 18px}.serial-free-note{margin-bottom:24px}
+</style>
+
+<style>.serial-collection{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}</style>
+
+<style>.serial-promo{display:block;width:min(100%,300px);height:auto;margin:24px auto 0}</style>

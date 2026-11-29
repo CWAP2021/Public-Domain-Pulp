@@ -3,15 +3,15 @@
   "bookId": "a-wilder-tomorrow",
   "format": "kindle",
   "language": "en",
-  "publicationStatus": "preorder",
-  "publicationDate": null,
+  "publicationStatus": "available",
+  "publicationDate": "2026-11-04",
   "retailerPublisherCredit": null,
   "isbn13": null,
   "asin": "B0HJ6TCRN7",
   "pageCount": null,
   "links": [
     {
-      "label": "Preorder Kindle on Amazon",
+      "label": "Kindle on Amazon",
       "url": "https://www.amazon.com/dp/B0HJ6TCRN7",
       "kind": "retailer",
       "verification": "destination-verified",
@@ -25,7 +25,7 @@
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Previously checked retailer link/status retained; no new publication date, price or ISBN inferred."
+    "notes": "Publisher confirmed availability on 2026-11-05. Confirmed publication date remains 2026-11-04; existing verified retailer destination retained."
   },
   "sourceIds": [
     "retailer-a-wilder-tomorrow-kindle"

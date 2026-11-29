@@ -1,0 +1,19 @@
+{
+  "id": "cover-public-enemy-number-one",
+  "path": "/covers/public-enemy-number-one.webp",
+  "kind": "cover",
+  "width": 1024,
+  "height": 1536,
+  "alt": "Public Enemy Number One, Calder City Book Three, cover by Wes Hamilton.",
+  "credit": null,
+  "rightsStatus": "pending",
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Authentic publisher-supplied cover exported for the web on 2026-10-28; artwork preserved."
+  },
+  "sourceIds": [
+    "publisher-assets-oct-28"
+  ]
+}

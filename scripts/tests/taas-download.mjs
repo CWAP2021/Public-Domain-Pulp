@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { offerResponse, expiresAt } from '../../netlify/lib/taas-offer.mjs';
+const req = new Request('https://publicdomainpulp.net/downloads/theres-always-another-ship.epub');
+let loads=0;
+const loadEpub=()=>{loads++;return new Uint8Array([80,75,3,4]);};
+const before=await offerResponse(req,{now:expiresAt-1,loadEpub});
+assert.equal(before.status,200);assert.equal(before.headers.get('Content-Type'),'application/epub+zip');
+assert.match(before.headers.get('Content-Disposition'),/attachment/);assert.match(before.headers.get('Cache-Control'),/no-store/);
+for(const now of [expiresAt,expiresAt+1,Date.parse('2027-02-01')])assert.equal((await offerResponse(req,{now,loadEpub})).status,410);
+assert.equal(loads,1,'Expired requests must never load the EPUB');
+assert.equal((await offerResponse(new Request(req.url,{method:'POST'}),{now:expiresAt-1,loadEpub})).status,405);
+assert.equal((await offerResponse(req,{now:expiresAt-1,loadEpub:()=>{throw Error('unavailable')}})).status,503);
+const status=await offerResponse(new Request('https://publicdomainpulp.net/api/taas-offer'),{now:expiresAt});
+assert.equal((await status.json()).active,false);
+console.log('Download tests passed: attachment, cache prevention, methods, unavailable key/payload, expiry boundaries and offer status.');

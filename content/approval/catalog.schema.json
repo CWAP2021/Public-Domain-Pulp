@@ -246,6 +246,20 @@
             "type": "string",
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
+        },
+        "instagramUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "facebookUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
         }
       },
       "required": [
@@ -726,6 +740,13 @@
             "null"
           ],
           "description": "Descriptive character/source identification; separate from title, subtitle, byline and branding. Draft until publisher/source review."
+        },
+        "goodreadsUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
         }
       },
       "required": [

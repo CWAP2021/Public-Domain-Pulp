@@ -537,6 +537,12 @@
           "label": "Character / literary identification",
           "required": false,
           "widget": "string"
+        },
+        {
+          "name": "goodreadsUrl",
+          "label": "Goodreads Url",
+          "required": false,
+          "widget": "string"
         }
       ]
     },
@@ -906,6 +912,18 @@
           "name": "sourceIds",
           "widget": "hidden",
           "default": []
+        },
+        {
+          "name": "instagramUrl",
+          "label": "Instagram Url",
+          "required": false,
+          "widget": "string"
+        },
+        {
+          "name": "facebookUrl",
+          "label": "Facebook Url",
+          "required": false,
+          "widget": "string"
         }
       ]
     },
@@ -1284,6 +1302,318 @@
           "name": "description",
           "label": "Description",
           "widget": "text"
+        },
+        {
+          "name": "contentType",
+          "label": "Content type",
+          "widget": "select",
+          "options": [
+            "fiction",
+            "essay"
+          ],
+          "default": "essay",
+          "required": false
+        },
+        {
+          "name": "accessLabel",
+          "label": "Access label",
+          "widget": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "label": "Serials and announcements",
+      "folder": "content/features",
+      "create": true,
+      "extension": "json",
+      "format": "json",
+      "identifier_field": "id",
+      "slug": "{{id}}",
+      "fields": [
+        {
+          "name": "id",
+          "label": "id",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "label": "title",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "schedule",
+          "label": "schedule",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "label": "description",
+          "widget": "text",
+          "required": true
+        },
+        {
+          "name": "url",
+          "label": "url",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "status",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "launchDate",
+          "label": "launchDate",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "launchTime",
+          "label": "launchTime",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "launchTimezone",
+          "label": "launchTimezone",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "source",
+          "label": "source",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "installmentLabel",
+          "label": "installmentLabel",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "collectionAnnouncement",
+          "label": "collectionAnnouncement",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "collectionHeading",
+          "label": "collectionHeading",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "seriesLabel",
+          "label": "seriesLabel",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "promoImage",
+          "label": "promoImage",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "promoImageAlt",
+          "label": "promoImageAlt",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "authorId",
+          "label": "Author",
+          "widget": "relation",
+          "collection": "authors",
+          "search_fields": [
+            "displayName",
+            "id"
+          ],
+          "display_fields": [
+            "displayName"
+          ],
+          "value_field": "id",
+          "required": false
+        },
+        {
+          "name": "latestEpisode",
+          "label": "Latest episode number",
+          "widget": "number",
+          "value_type": "int",
+          "required": false
+        },
+        {
+          "name": "episodes",
+          "label": "Published episodes",
+          "widget": "list",
+          "required": false,
+          "fields": [
+            {
+              "name": "number",
+              "label": "Episode number",
+              "widget": "number",
+              "value_type": "int"
+            },
+            {
+              "name": "title",
+              "label": "title",
+              "widget": "string"
+            },
+            {
+              "name": "url",
+              "label": "url",
+              "widget": "string"
+            },
+            {
+              "name": "date",
+              "label": "date",
+              "widget": "string"
+            },
+            {
+              "name": "accessLabel",
+              "label": "accessLabel",
+              "widget": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "label": "Publishing events",
+      "folder": "content/events",
+      "create": true,
+      "extension": "json",
+      "format": "json",
+      "identifier_field": "id",
+      "slug": "{{id}}",
+      "fields": [
+        {
+          "name": "id",
+          "label": "Id",
+          "widget": "string"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "widget": "string"
+        },
+        {
+          "name": "date",
+          "label": "Date",
+          "widget": "string"
+        },
+        {
+          "name": "introduction",
+          "label": "Introduction",
+          "widget": "text"
+        },
+        {
+          "name": "highlights",
+          "label": "Highlights",
+          "widget": "list",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "widget": "string"
+            },
+            {
+              "name": "description",
+              "label": "Description",
+              "widget": "text"
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "widget": "string"
+            },
+            {
+              "name": "url",
+              "label": "Url",
+              "widget": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "label": "Reader review highlights",
+      "folder": "content/reviews",
+      "create": true,
+      "extension": "json",
+      "format": "json",
+      "identifier_field": "id",
+      "slug": "{{id}}",
+      "fields": [
+        {
+          "name": "id",
+          "label": "id",
+          "widget": "string"
+        },
+        {
+          "name": "bookId",
+          "label": "bookId",
+          "widget": "string"
+        },
+        {
+          "name": "rating",
+          "label": "rating",
+          "widget": "number"
+        },
+        {
+          "name": "reviewer",
+          "label": "reviewer",
+          "widget": "string"
+        },
+        {
+          "name": "date",
+          "label": "date",
+          "widget": "string"
+        },
+        {
+          "name": "headline",
+          "label": "headline",
+          "widget": "string"
+        },
+        {
+          "name": "homepageQuote",
+          "label": "homepageQuote",
+          "widget": "text"
+        },
+        {
+          "name": "bookQuote",
+          "label": "bookQuote",
+          "widget": "text"
+        },
+        {
+          "name": "disclosure",
+          "label": "disclosure",
+          "widget": "text"
+        },
+        {
+          "name": "source",
+          "label": "source",
+          "widget": "string"
+        },
+        {
+          "name": "sourceUrl",
+          "label": "sourceUrl",
+          "widget": "string"
+        },
+        {
+          "name": "published",
+          "label": "published",
+          "widget": "boolean"
         }
       ]
     },
@@ -1355,6 +1685,117 @@
               "name": "privacyApproved",
               "label": "Privacyapproved",
               "widget": "boolean"
+            },
+            {
+              "name": "reddit",
+              "label": "Reddit",
+              "widget": "string"
+            },
+            {
+              "name": "emailSignupScript",
+              "label": "Emailsignupscript",
+              "widget": "string"
+            },
+            {
+              "name": "emailSignupFormId",
+              "label": "Emailsignupformid",
+              "widget": "string"
+            },
+            {
+              "name": "searchIndexingEnabled",
+              "label": "Searchindexingenabled",
+              "widget": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "friends",
+      "label": "Friends of Public Domain Pulp",
+      "files": [
+        {
+          "name": "friends",
+          "label": "Friends",
+          "file": "content/settings/friends.json",
+          "fields": [
+            {
+              "name": "friends",
+              "label": "Friends",
+              "widget": "list",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Name",
+                  "widget": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "Url",
+                  "widget": "string"
+                },
+                {
+                  "name": "description",
+                  "label": "Description",
+                  "widget": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "characters",
+      "label": "Character discovery",
+      "files": [
+        {
+          "name": "characters",
+          "label": "Characters",
+          "file": "content/settings/characters.json",
+          "fields": [
+            {
+              "name": "characters",
+              "label": "Characters",
+              "widget": "list",
+              "fields": [
+                {
+                  "name": "id",
+                  "label": "Id",
+                  "widget": "string"
+                },
+                {
+                  "name": "name",
+                  "label": "Name",
+                  "widget": "string"
+                },
+                {
+                  "name": "description",
+                  "label": "Description",
+                  "widget": "text"
+                },
+                {
+                  "name": "aliases",
+                  "label": "Names used in our fiction",
+                  "widget": "list",
+                  "required": false
+                },
+                {
+                  "name": "bookIds",
+                  "label": "Books",
+                  "widget": "relation",
+                  "collection": "books",
+                  "multiple": true,
+                  "search_fields": [
+                    "title",
+                    "id"
+                  ],
+                  "display_fields": [
+                    "title"
+                  ],
+                  "value_field": "id"
+                }
+              ]
             }
           ]
         }

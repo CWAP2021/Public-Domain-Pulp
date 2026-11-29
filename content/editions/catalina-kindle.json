@@ -4,7 +4,7 @@
   "format": "kindle",
   "language": "en",
   "publicationStatus": "preorder",
-  "publicationDate": null,
+  "publicationDate": "2026-12-10",
   "retailerPublisherCredit": null,
   "isbn13": null,
   "asin": "B0HMMBC8WV",
@@ -25,7 +25,7 @@
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Previously checked retailer link/status retained; no new publication date, price or ISBN inferred."
+    "notes": "Release date confirmed directly by publisher on 2026-10-22. Previously verified retailer link and preorder status retained."
   },
   "sourceIds": [
     "retailer-catalina-kindle"

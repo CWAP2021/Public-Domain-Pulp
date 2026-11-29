@@ -10,7 +10,7 @@
   "genreLabels": [
     "Speculative romance"
   ],
-  "recommendedStartingBookId": null,
+  "recommendedStartingBookId": "tomorrow",
   "approval": {
     "state": "draft",
     "approvedBy": null,

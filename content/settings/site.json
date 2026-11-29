@@ -5,10 +5,14 @@
   "newsletterEmbed": "https://publicdomainpulppress.substack.com/embed",
   "profile": "https://substack.com/@publicdomainpulppress",
   "manifesto": "https://publicdomainpulppress.substack.com/p/manifesto-the-public-domain-is-not",
-  "featured": "my-blue-heaven",
+  "featured": "the-hottest-day-of-the-year",
   "launchApproved": false,
   "contactEmail": "info@publicdomainpulp.net",
   "editorialApproved": false,
   "rightsApproved": false,
-  "privacyApproved": false
+  "privacyApproved": false,
+  "reddit": "https://www.reddit.com/r/publicdomainpulp/",
+  "emailSignupScript": "https://eomail5.com/form/fdf47ef2-d4bf-11f1-8030-d90c823c872d.js",
+  "emailSignupFormId": "fdf47ef2-d4bf-11f1-8030-d90c823c872d",
+  "searchIndexingEnabled": true
 }

@@ -3,13 +3,13 @@
   "displayName": "Wes Hamilton",
   "isPenName": true,
   "slug": "wes-hamilton",
-  "bio": null,
+  "bio": "Wes Hamilton writes crime fiction, noir, and hard-boiled social novels about people trying to remain decent inside systems that reward something else. His stories combine mystery, violence, social observation, and characters whose worst decisions usually make perfect sense when they make them.",
   "photoAssetId": null,
   "approval": {
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Calder City byline supplied in brief/copy package; biography not supplied."
+    "notes": "Biography supplied in publisher manuscript back matter, 2026-10-28."
   },
   "sourceIds": [
     "claude-copy",

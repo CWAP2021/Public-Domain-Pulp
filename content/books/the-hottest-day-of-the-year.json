@@ -1,0 +1,76 @@
+{
+  "id": "the-hottest-day-of-the-year",
+  "slug": "the-hottest-day-of-the-year",
+  "title": "The Hottest Day of the Year",
+  "subtitle": null,
+  "contributors": [
+    {
+      "authorId": "k-v-stendhal",
+      "role": "author",
+      "creditedAs": "K. V. Stendhal"
+    }
+  ],
+  "seriesMemberships": [
+    {
+      "seriesId": "the-magic-library-club",
+      "position": 1,
+      "displayLabel": "Book One",
+      "chronologicalPosition": null
+    }
+  ],
+  "genres": [
+    "Children’s fiction",
+    "Fantasy"
+  ],
+  "subgenres": [
+    "Library adventure"
+  ],
+  "publicationStatus": "forthcoming",
+  "coverAssetId": "cover-the-hottest-day-of-the-year",
+  "excerpt": null,
+  "playlist": null,
+  "playlistQrAssetId": null,
+  "chronologyNote": null,
+  "seo": {
+    "title": "The Hottest Day of the Year | Public Domain Pulp",
+    "description": "Meet E. Nesbit’s wish-granting Psammead in The Hottest Day of the Year, a forthcoming Magic Library Club adventure for young readers by K. V. Stendhal.",
+    "canonicalPath": "/books/the-hottest-day-of-the-year/",
+    "socialImageAssetId": null,
+    "indexable": false
+  },
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28."
+  },
+  "sourceIds": [
+    "hottest-day-manuscript"
+  ],
+  "catalogTeaser": "Millford is sweltering, the creek is drying up, and the library’s summer activities are nobody’s idea of an adventure. Then Becky, Jenny, Danny, and Mark discover that their librarian is looking after far more than books.",
+  "description": {
+    "hook": "A summer reading club. A door that should stay shut. A sand-fairy with ideas of his own.",
+    "paragraphs": [
+      "Millford is sweltering, the creek is drying up, and the library’s summer activities are nobody’s idea of an adventure. Then Becky, Jenny, Danny, and Mark discover that their librarian is looking after far more than books.",
+      "Behind Mr. Bridger’s green door lies a remarkable collection—and Sam, the opinionated, wish-granting Psammead from E. Nesbit’s Five Children and It. Curiosity offers a way in. Getting everyone safely out again will take rather more thought.",
+      "The first Magic Library Club adventure brings four small-town children face to face with a literary wonder whose wishes have a habit of becoming complicated.",
+      "Launching on Amazon Kindle and in paperback."
+    ],
+    "approval": {
+      "state": "draft",
+      "approvedBy": null,
+      "approvedOn": null,
+      "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28."
+    },
+    "sourceIds": [
+      "hottest-day-manuscript"
+    ]
+  },
+  "rightsReview": {
+    "status": "pending",
+    "notes": "Character/source versions, territories, release timing and marketing presentation remain for publisher/legal review. Naming decisions are editorial permissions, not legal clearance."
+  },
+  "prequelToBookId": null,
+  "literaryIdentification": "A new adventure featuring E. Nesbit’s Psammead.",
+  "goodreadsUrl": null
+}

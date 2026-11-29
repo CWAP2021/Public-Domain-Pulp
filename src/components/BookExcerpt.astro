@@ -1,0 +1,5 @@
+---
+const {excerpt,book}=Astro.props;
+---
+{excerpt&&<section class="section wrap top-border" id="read-excerpt" aria-labelledby="excerpt-heading"><div class="book-excerpt"><p class="eyebrow">Read an excerpt</p><h2 id="excerpt-heading">{book.title}</h2><p class="fine">{excerpt.chapterLabel} · By {book.author}</p>{excerpt.editionNote&&<p class="fine">{excerpt.editionNote}</p>}<div class="book-excerpt-prose">{excerpt.paragraphs.map((paragraph:string)=><p>{paragraph}</p>)}</div><p class="fine">End of excerpt.</p>{book.links.length>0&&<div class="retailer-actions">{book.links.map((link:any)=><a class="button" href={link.url}>{link.label} ↗</a>)}</div>}<p style="margin-top:24px"><a class="text-link" href="/community/#subscribe">Get new stories and book news by email →</a></p></div></section>}
+<style>.book-excerpt{max-width:740px;margin-inline:auto}.book-excerpt-prose{font-family:var(--serif);font-size:20px;line-height:1.8;margin-top:32px}.book-excerpt-prose p{margin-bottom:1.2em}@media(max-width:650px){.book-excerpt-prose{font-size:18px;line-height:1.75}}</style>

@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import book from '../../../content/coloring-books/sailors-showgirls-and-gumshoes.json';
+---
+<Layout title={book.title} description={book.description}><section class="wrap section"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/books/#coloring-books">Coloring Books for Grown-Ups</a></nav><div class="two-column"><img src={book.cover} width={book.width} height={book.height} alt={`${book.title} front cover`} style="max-width:460px"/><div><p class="eyebrow">Coloring Books for Grown-Ups</p><h1>{book.title}</h1><p class="hero-intro">{book.subtitle}</p><h2>Adventure has many colors.</h2><p>{book.description}</p><p>Explore Jane’s future, the waterfront lives of Betty and Pop-Eye, and the city shared by Nancy, Tracy, Dagwood and Blondie.</p><p>The outlines are here. The colors are yours.</p><p class="fine">36 scenes / Three story worlds</p></div></div></section><Newsletter/></Layout>

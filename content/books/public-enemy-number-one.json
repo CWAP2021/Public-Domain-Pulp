@@ -1,0 +1,75 @@
+{
+  "id": "public-enemy-number-one",
+  "slug": "public-enemy-number-one",
+  "title": "Public Enemy Number One",
+  "subtitle": null,
+  "contributors": [
+    {
+      "authorId": "wes-hamilton",
+      "role": "author",
+      "creditedAs": "Wes Hamilton"
+    }
+  ],
+  "seriesMemberships": [
+    {
+      "seriesId": "calder-city",
+      "position": 3,
+      "displayLabel": "Book Three",
+      "chronologicalPosition": null
+    }
+  ],
+  "genres": [
+    "Crime",
+    "Noir"
+  ],
+  "subgenres": [
+    "Hard-boiled crime"
+  ],
+  "publicationStatus": "forthcoming",
+  "coverAssetId": "cover-public-enemy-number-one",
+  "excerpt": null,
+  "playlist": null,
+  "playlistQrAssetId": null,
+  "chronologyNote": null,
+  "seo": {
+    "title": "Public Enemy Number One | Public Domain Pulp",
+    "description": "Dick Tracy, Nancy Drew, the Shadow, and Dr. Fu-Manchu feature in Public Enemy Number One, Wes Hamilton’s forthcoming third Calder City noir novel.",
+    "canonicalPath": "/books/public-enemy-number-one/",
+    "socialImageAssetId": null,
+    "indexable": false
+  },
+  "approval": {
+    "state": "draft",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28. Publisher confirmed November 17, 2026: manuscript complete and ready for preorder. Verified retailer preorder link not yet supplied."
+  },
+  "sourceIds": [
+    "public-enemy-manuscript"
+  ],
+  "catalogTeaser": "A narcotics raid leaves a policeman dead and the chief of detectives in handcuffs. The evidence that could explain the shooting is disappearing into the hands of the men who tried to kill him.",
+  "description": {
+    "hook": "Dick Tracy knows who fired first. The men arresting him have another story.",
+    "paragraphs": [
+      "A narcotics raid leaves a policeman dead and the chief of detectives in handcuffs. The evidence that could explain the shooting is disappearing into the hands of the men who tried to kill him.",
+      "Nancy Drew follows frightened witnesses and records that respectable people would rather leave alone. The Shadow offers help Tracy never expected, while Dr. Fu Manchu’s connections reach into parts of the city the police scarcely understand.",
+      "Calder City’s third novel follows a detective forced to question the institution he serves—and the people risking their safety to establish what happened."
+    ],
+    "approval": {
+      "state": "draft",
+      "approvedBy": null,
+      "approvedOn": null,
+      "notes": "Website copy proposed from publisher-supplied manuscript and directions, 2026-10-28."
+    },
+    "sourceIds": [
+      "public-enemy-manuscript"
+    ]
+  },
+  "rightsReview": {
+    "status": "pending",
+    "notes": "Character/source versions, territories, release timing and marketing presentation remain for publisher/legal review. Naming decisions are editorial permissions, not legal clearance."
+  },
+  "prequelToBookId": null,
+  "literaryIdentification": "A Calder City noir featuring Dick Tracy, Nancy Drew, the Shadow, and Dr. Fu Manchu.",
+  "goodreadsUrl": "https://www.goodreads.com/book/show/262064017"
+}

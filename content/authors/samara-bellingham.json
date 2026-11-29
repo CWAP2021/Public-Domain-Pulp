@@ -3,17 +3,19 @@
   "displayName": "Samara Bellingham",
   "isPenName": true,
   "slug": "samara-bellingham",
-  "bio": null,
+  "bio": "Samara Bellingham writes romantic adventure, speculative fiction, and reimagined pulp stories about women whose appetites, intelligence, and choices shape the worlds around them.",
   "photoAssetId": null,
   "approval": {
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Byline verified. No biography or legal identity inferred. Pen-name classification supplied by editorial package."
+    "notes": "Biography supplied in publisher manuscript back matter, 2026-10-28."
   },
   "sourceIds": [
     "claude-copy",
     "kindle-mbh",
     "paperback-mbh"
-  ]
+  ],
+  "instagramUrl": "https://www.instagram.com/samara.bellingham/",
+  "facebookUrl": "https://www.facebook.com/groups/29134801382806345"
 }

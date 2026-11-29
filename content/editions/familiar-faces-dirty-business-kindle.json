@@ -4,7 +4,7 @@
   "format": "kindle",
   "language": "en",
   "publicationStatus": "preorder",
-  "publicationDate": null,
+  "publicationDate": "2027-01-01",
   "retailerPublisherCredit": null,
   "isbn13": null,
   "asin": "B0HJX1FYG5",
@@ -25,7 +25,7 @@
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Previously checked retailer link/status retained; no new publication date, price or ISBN inferred."
+    "notes": "Previously checked retailer link/status retained. January 1, 2027 release date supplied by publisher on 2026-11-10; price and ISBN not inferred."
   },
   "sourceIds": [
     "retailer-familiar-faces-dirty-business-kindle"

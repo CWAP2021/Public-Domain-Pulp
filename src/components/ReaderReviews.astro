@@ -1,0 +1,12 @@
+---
+import {books} from '../data/catalog';
+interface Props {bookId?: string}
+const {bookId}=Astro.props;
+const reviews=Object.values(import.meta.glob('../../content/reviews/*.json',{eager:true,import:'default'})).filter((r:any)=>r.published&&(!bookId||r.bookId===bookId)) as any[];
+const headingId=bookId?'book-reader-reviews':'reader-reviews';
+const date=(value:string)=>new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+---
+{reviews.length>0&&<section class="section wrap top-border" aria-labelledby={headingId}><p class="eyebrow">Public Domain Pulp</p><h2 id={headingId}>What Readers Are Saying</h2><div class="reader-review-grid">{reviews.map(review=>{const book=books.find(b=>b.id===review.bookId);return <article class="reader-review-card"><p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">{review.rating} out of 5 stars</span></p><h3>{review.headline}</h3><blockquote><p>“{bookId?review.bookQuote:review.homepageQuote}”</p></blockquote><p class="review-attribution">{review.reviewer}</p><p class="fine">{review.source} · {date(review.date)}</p><p class="fine">{review.disclosure}</p>{book&&<p><a class="text-link" href={`/books/${book.slug}/`}>{book.title} →</a></p>}<p><a class="text-link" href={review.sourceUrl}>Read the full review on Amazon ↗</a></p></article>})}</div><p class="fine" style="margin-top:20px">Excerpts from individual reader reviews. Full reviews are available on Amazon. These are manually maintained highlights, not a live rating average.</p></section>}
+<style>
+.reader-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:30px}.reader-review-card{padding:28px;border:1px solid var(--rule,#c5bcae)}.reader-review-card h3{font-size:1.5rem;line-height:1.3}.reader-review-card blockquote{margin:24px 0;font-size:1.25rem;line-height:1.6}.review-stars{color:#9e2428;letter-spacing:.12em}.review-attribution{font-weight:700}.reader-review-card .fine{margin-bottom:10px}
+</style>
