@@ -1,4 +1,5 @@
 ---
+import GiveawaySignup from '../../components/GiveawaySignup.astro';
 import Layout from '../../layouts/Layout.astro';
 const download='https://publicdomainpulp.net/downloads/theres-always-another-ship.epub';
 const schema={'@context':'https://schema.org','@type':'Book',name:'There’s Always Another Ship',author:{'@type':'Person',name:'Samara Bellingham'},isPartOf:{'@type':'BookSeries',name:'The Sailor and the Showgirl'},bookFormat:'https://schema.org/EBook',inLanguage:'en',description:'A Betty Boop and Popeye romantic-comedy novella. Free promotional EPUB through December 31, 2026.',url:'https://publicdomainpulp.net/books/theres-always-another-ship/'};
@@ -15,8 +16,8 @@ const schema={'@context':'https://schema.org','@type':'Book',name:'There’s Alw
    <div class="download-offer" aria-labelledby="offer-title">
     <h2 id="offer-title">Your free EPUB</h2>
     <p id="offer-status">Free through December 31, 2026. The promotion closes at midnight Paris time as January 1 begins.</p>
-    <a class="button" id="epub-download" href={download} download="Theres_Always_Another_Ship_Samara_Bellingham.epub">Download the free EPUB</a>
-    <p class="fine">No login required. Downloading does not subscribe you to a newsletter. EPUB works with compatible reading apps and can be added to Kindle using Send to Kindle.</p>
+    <div id="epub-download"><GiveawaySignup id="taas-book-signup"/></div>
+    <p class="fine">The EPUB arrives by email. EPUB works with compatible reading apps and can be added to Kindle using Send to Kindle.</p>
    </div>
    <p><strong>Kindle and paperback editions are planned for January 1, 2027.</strong></p>
    <p><a class="text-link" href="/series/the-sailor-and-the-showgirl/">Explore The Sailor and the Showgirl</a></p>

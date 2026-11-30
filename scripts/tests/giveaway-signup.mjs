@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {signupResponse} from '../../netlify/lib/giveaway-signup.mjs';
+const make=(body='email=reader%40example.com&consent=yes',origin='https://publicdomainpulp.net')=>new Request('https://publicdomainpulp.net/api/giveaways/taas/signup',{method:'POST',headers:{Origin:origin},body});
+const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
+let calls=[];
+const provider=async(url,opts={})=>{calls.push([url,opts]);return response({id:'contact',status:'SUBSCRIBED',tags:[]});};
+assert.equal((await signupResponse(make(),{apiKey:'private',fetcher:provider})).status,200);
+assert.equal(calls.length,2);const create=JSON.parse(calls[0][1].body),update=JSON.parse(calls[1][1].body);
+assert.equal(create.status,undefined);assert.equal(create.tags,undefined);assert.deepEqual(update.tags,{'TAAS-free-EPUB':true});assert.equal(update.status,undefined);
+calls=[];assert.equal((await signupResponse(make('email=x&consent=yes'),{apiKey:'private',fetcher:provider})).status,400);assert.equal(calls.length,0);
+assert.equal((await signupResponse(make(undefined,'https://evil.example'),{apiKey:'private',fetcher:provider})).status,403);
+assert.equal((await signupResponse(make(),{apiKey:'private',now:Date.parse('2026-12-31T23:00:00Z'),fetcher:provider})).status,410);
+assert.equal((await signupResponse(make('email=a%40example.com&consent=yes&website=bot'),{apiKey:'private',fetcher:provider})).status,200);assert.equal(calls.length,0);
+const existing=(status)=>async(url,opts={})=>{calls.push([url,opts]);return opts.method==='POST'?response({error:{code:'MEMBER_EXISTS_WITH_EMAIL_ADDRESS'}},400):response({id:'existing',status,tags:[]});};
+calls=[];assert.equal((await signupResponse(make(),{apiKey:'private',fetcher:existing('SUBSCRIBED')})).status,200);assert.equal(calls.length,3);assert.equal(JSON.parse(calls[2][1].body).status,undefined);
+calls=[];assert.equal((await signupResponse(make(),{apiKey:'private',fetcher:existing('UNSUBSCRIBED')})).status,200);assert.equal(calls.length,2);
+console.log('Signup checks passed: consent, origin, expiry, honeypot, list-default confirmation, new and existing subscribers, no resubscription, tag-only update.');
