@@ -27,3 +27,7 @@ Unauthenticated HTTPS download returned HTTP 200, application/epub+zip, Content-
 ## Publisher replacement — November 30, 2026
 
 Publisher supplied the definitive EPUB from Dropbox/SECOND EDITIONS/FRONT MATTER BACK MATTER/Theres_Always_Another_Ship.epub. Valid EPUB ZIP, correct title/author, 13 spine entries, 918,704 bytes. SHA-256: 51b4804c018e2a872d1fe7ab950122ff9eb0446ea550b66a035e821ff9614399. Re-encrypted with the existing private runtime key, preserving the URL and cutoff. Earlier verification above describes the superseded file.
+
+## Promotional copy replacement — December 4, 2026
+
+Publisher supplied Downloads/Theres_Always_Another_Ship_Promo_NOT_FOR_RESALE.epub. Title: There’s Always Another Ship (Promotional Copy), author Samara Bellingham. Valid EPUB ZIP, 918,766 bytes; SHA-256 47aa949f5646de9867fc45547f1d13cff387b77b68f828ed4ea5a725abe2a05e. Re-encrypted with existing private key. Download URL, expiry, signup function and EmailOctopus automation/template remain unchanged.
