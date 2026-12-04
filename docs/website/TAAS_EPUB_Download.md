@@ -43,3 +43,5 @@ netlify blobs:list epub-downloads --json | node scripts/report-epub-downloads.mj
 ```
 
 The counter persists across deployments. No public reporting endpoint or subscriber data is exposed. The existing download URL, EPUB, expiry and email automation remain unchanged.
+
+Deployment verification: production deploy `6b13446c3e6ad424ee4f9b3b`. Two simultaneous unauthenticated GET downloads returned the approved promotional EPUB SHA-256 `47aa949f5646de9867fc45547f1d13cff387b77b68f828ed4ea5a725abe2a05e`; the persisted total increased from 8 to 10 during that check. Other live requests were also recorded after deployment, so totals include live traffic and verification downloads. Local tests explicitly exclude HEAD/status/error/expired responses and preserve 20 simultaneous events. Full site build and 33-page link/content checks passed.
