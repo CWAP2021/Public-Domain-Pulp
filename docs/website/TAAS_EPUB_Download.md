@@ -31,3 +31,15 @@ Publisher supplied the definitive EPUB from Dropbox/SECOND EDITIONS/FRONT MATTER
 ## Promotional copy replacement — December 4, 2026
 
 Publisher supplied Downloads/Theres_Always_Another_Ship_Promo_NOT_FOR_RESALE.epub. Title: There’s Always Another Ship (Promotional Copy), author Samara Bellingham. Valid EPUB ZIP, 918,766 bytes; SHA-256 47aa949f5646de9867fc45547f1d13cff387b77b68f828ed4ea5a725abe2a05e. Re-encrypted with existing private key. Download URL, expiry, signup function and EmailOctopus automation/template remain unchanged.
+
+## Download counter — December 4, 2026
+
+The production download function records one immutable event for each successful GET of the EPUB in the site-wide Netlify Blobs store `epub-downloads`, grouped as `taas/YYYY-MM-DD/UUID` (Paris dates). Concurrent requests cannot overwrite one another. HEAD, offer-status checks, expired requests and errors are excluded. No IP addresses, email addresses, cookies or user agents are stored. Repeat requests and bots count; this measures served responses, not confirmed completed reading or unique people. A storage outage is logged generically and does not block delivery. Earlier downloads cannot be reconstructed by this counter.
+
+View records in the signed-in Netlify project's Blobs panel, or run with the authenticated Netlify CLI:
+
+```
+netlify blobs:list epub-downloads --json | node scripts/report-epub-downloads.mjs
+```
+
+The counter persists across deployments. No public reporting endpoint or subscriber data is exposed. The existing download URL, EPUB, expiry and email automation remain unchanged.
