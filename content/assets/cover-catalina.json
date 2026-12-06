@@ -1,17 +1,17 @@
 {
   "id": "cover-catalina",
-  "path": "/covers/catalina.webp",
+  "path": "/covers/catalina-december-2026.webp",
   "kind": "cover",
-  "width": 1024,
-  "height": 1536,
-  "alt": "Catalina cover by Samara Bellingham.",
+  "width": 1000,
+  "height": 1600,
+  "alt": "Catalina by Samara Bellingham: a showgirl in a gold evening gown and a sailor in a ballroom.",
   "credit": null,
   "rightsStatus": "pending",
   "approval": {
     "state": "draft",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Web image exported from publisher-supplied Catalina_Amazon_300dpi.tiff on 2026-10-17; original artwork preserved. Final rights approval pending."
+    "notes": "New cover supplied by publisher December 6, 2026; web export preserves the complete cover."
   },
   "sourceIds": [
     "asset-catalina"
