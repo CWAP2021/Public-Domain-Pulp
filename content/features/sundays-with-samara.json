@@ -2,15 +2,15 @@
   "id": "sundays-with-samara",
   "title": "There’s Always Another Ship",
   "schedule": "Sundays with Samara",
-  "description": "A romantic-comedy novella by Samara Bellingham featuring Betty Boop and Pop-Eye, serialized through Sundays with Samara. Set between Twenty-Five Dollars a Night and Catalina, it can also be read on its own. All installments are free to read until January 1, 2027.",
-  "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always-653",
-  "source": "Public Substack Chapter Two inspected November 22, 2026. Publisher confirmed all serials are free. Publisher supplied novella cover November 20, 2026, and 99-cent promotional artwork November 21, 2026. Publisher confirmed the complete EPUB will be free on PublicDomainPulp.net from December 5 through January 1, then 99 cents on Amazon. Chapter Two title, link and publication date verified against the public Substack RSS feed November 22, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026.",
+  "description": "A romantic-comedy novella by Samara Bellingham featuring Betty Boop and Pop-Eye, now complete in four chapters through Sundays with Samara. Set between Twenty-Five Dollars a Night and Catalina, it can also be read on its own. All installments are free to read until January 1, 2027.",
+  "url": "https://publicdomainpulppress.substack.com/p/theres-always-another-ship-sundays",
+  "source": "Public Substack Chapter Two inspected November 22, 2026. Publisher confirmed all serials are free. Publisher supplied novella cover November 20, 2026, and 99-cent promotional artwork November 21, 2026. Publisher confirmed the complete EPUB will be free on PublicDomainPulp.net from December 5 through January 1, then 99 cents on Amazon. Chapter Two title, link and publication date verified against the public Substack RSS feed November 22, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026.",
   "status": "ongoing",
   "launchDate": "2026-11-15",
   "launchTime": null,
   "launchTimezone": null,
   "authorId": "samara-bellingham",
-  "latestEpisode": 3,
+  "latestEpisode": 4,
   "installmentLabel": "Chapter",
   "episodes": [
     {
@@ -32,6 +32,13 @@
       "title": "The Empty Throne",
       "url": "https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always-653",
       "date": "2026-11-29",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 4,
+      "title": "The Siren’s Son",
+      "url": "https://publicdomainpulppress.substack.com/p/theres-always-another-ship-sundays",
+      "date": "2026-12-06",
       "accessLabel": "Free to read until January 1, 2027"
     }
   ],

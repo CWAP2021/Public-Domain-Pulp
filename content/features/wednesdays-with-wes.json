@@ -3,14 +3,14 @@
   "title": "A Good Man to Know",
   "schedule": "Wednesdays with Wes",
   "description": "A historical crime novella featuring Hal Wagner, by Wes Hamilton, serialized in eight parts through Wednesdays with Wes. All episodes are free to read until January 1, 2027.",
-  "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-five",
-  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026.",
+  "url": "https://publicdomainpulppress.substack.com/p/come-here-harold-tales-from-calder",
+  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026.",
   "status": "ongoing",
   "launchDate": "2026-10-28",
   "launchTime": null,
   "launchTimezone": null,
   "authorId": "wes-hamilton",
-  "latestEpisode": 5,
+  "latestEpisode": 6,
   "episodes": [
     {
       "number": 1,
@@ -45,6 +45,13 @@
       "title": "A Window in the Kitchen",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-five",
       "date": "2026-11-25",
+      "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 6,
+      "title": "Come Here, Harold",
+      "url": "https://publicdomainpulppress.substack.com/p/come-here-harold-tales-from-calder",
+      "date": "2026-12-02",
       "accessLabel": "Free to read until January 1, 2027"
     }
   ],
