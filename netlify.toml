@@ -17,3 +17,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Astro filenames under /_astro/ are content-hashed: reuse unchanged assets.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
