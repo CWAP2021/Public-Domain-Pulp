@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createDecipheriv,createHash} from 'node:crypto';
+import {offerResponse,startsAt} from '../../netlify/lib/agmk-offer.mjs';
+const source=process.argv[2];if(!source)throw Error('Provide approved source EPUB for local integrity verification.');
+const key=fs.readFileSync('.env.agmk-download','utf8').match(/^AGMK_DOWNLOAD_KEY=([a-f0-9]{64})$/m)?.[1];assert.ok(key);
+const payload=JSON.parse(fs.readFileSync('netlify/functions/download-agmk/payload.json','utf8'));
+assert.equal(payload.ready,true);
+const decipher=createDecipheriv('aes-256-gcm',Buffer.from(key,'hex'),Buffer.from(payload.iv,'base64'));decipher.setAuthTag(Buffer.from(payload.tag,'base64'));
+const bytes=Buffer.concat([decipher.update(Buffer.from(payload.data,'base64')),decipher.final()]);
+assert.deepEqual(bytes,fs.readFileSync(source));
+const response=await offerResponse(new Request('https://publicdomainpulp.net/downloads/a-good-man-to-know.epub'),{now:startsAt,ready:true,loadEpub:()=>bytes});
+assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+console.log('Local encrypted payload and simulated download match approved EPUB exactly. SHA-256:',createHash('sha256').update(bytes).digest('hex'));

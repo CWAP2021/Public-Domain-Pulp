@@ -3,14 +3,14 @@
   "title": "A Good Man to Know",
   "schedule": "Wednesdays with Wes",
   "description": "A historical crime novella featuring Hal Wagner, by Wes Hamilton, serialized in eight parts through Wednesdays with Wes. All episodes are free to read until January 1, 2027.",
-  "url": "https://publicdomainpulppress.substack.com/p/come-here-harold-tales-from-calder",
-  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026.",
+  "url": "https://publicdomainpulppress.substack.com/p/like-a-son-tales-from-calder-city",
+  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026. Episode Seven verified against the public Substack feed December 9, 2026 (published December 8).",
   "status": "ongoing",
   "launchDate": "2026-10-28",
   "launchTime": null,
   "launchTimezone": null,
   "authorId": "wes-hamilton",
-  "latestEpisode": 6,
+  "latestEpisode": 7,
   "episodes": [
     {
       "number": 1,
@@ -53,6 +53,13 @@
       "url": "https://publicdomainpulppress.substack.com/p/come-here-harold-tales-from-calder",
       "date": "2026-12-02",
       "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 7,
+      "title": "Like a Son",
+      "url": "https://publicdomainpulppress.substack.com/p/like-a-son-tales-from-calder-city",
+      "date": "2026-12-08",
+      "accessLabel": "Free to read until January 1, 2027"
     }
   ],
   "collectionAnnouncement": "A Good Man to Know: Tales from Calder City, the novella by Wes Hamilton, will be a free complete EPUB on PublicDomainPulp.net from December 15 until January 1. Afterward, the Amazon edition will be 99 cents. Follow the free serial installments as they appear.",
@@ -60,5 +67,7 @@
   "promoImage": "/covers/a-good-man-to-know-promo.webp",
   "promoImageAlt": "A Good Man to Know: Tales from Calder City by Wes Hamilton. Promotional art advertising a 99-cent Kindle price.",
   "promoImageWidth": 800,
-  "promoImageHeight": 1280
+  "promoImageHeight": 1280,
+  "collectionHeading": "Free EPUB from December 15",
+  "collectionUrl": "/books/a-good-man-to-know/"
 }

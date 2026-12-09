@@ -1,4 +1,5 @@
 ---
+import catalinaExcerpt from '../../content/excerpts/catalina-sample.json';
 import AgmkBookCard from '../components/AgmkBookCard.astro';
 import TaasBookCard from '../components/TaasBookCard.astro';
 import ReaderReviews from '../components/ReaderReviews.astro';
@@ -19,7 +20,7 @@ import {books,series,site,seriesFor} from '../data/catalog';
 const featured=books.find(b=>b.slug===site.featured)!;
 ---
 <Layout title="Romance, Noir & Free Weekly Serials" description="Discover Public Domain Pulp: the Jane trilogy, The Sailor &amp; the Showgirl, Calder City noir, and weekly serials free until January 1, 2027.">
- <section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="tiny-rule"></span> Coming December 10, 2026</p><h1>Catalina.<br/><em>Shall we dance?</em></h1><p class="hero-intro">Betty has had enough of waiting for the nightclub to reopen. Catalina has a ballroom. Join Betty Boop and Popeye for an island adventure of romance, mischief, and unexpected discoveries.</p><div class="hero-actions"><a class="button" href="/books/catalina/">Discover Catalina — out December 10</a><a class="text-link" href="https://www.amazon.com/dp/B0HMMBC8WV">Preorder Kindle on Amazon ↗</a><a class="text-link" href="/books/the-hottest-day-of-the-year/">Discover The Hottest Day of the Year</a><a class="text-link" href="/series/the-magic-library-club/">Explore The Magic Library Club</a><a class="text-link" href="#wednesdays-with-wes">Wednesdays with Wes — free until January 1, 2027 ↓</a><a class="text-link" href="#sundays-with-samara">Sundays with Samara — free until January 1, 2027 ↓</a></div><div class="hero-credit"><span class="eyebrow">Featured book</span><p class="fine" style="margin-bottom:8px">The Sailor &amp; the Showgirl · Book Three · Kindle release December 10, 2026</p><span><a href={`/books/${featured.slug}/`}>{featured.title}</a> <span aria-hidden="true">/</span> {featured.author}</span></div><div class="hero-signup" id="subscribe"><p class="eyebrow">New books. Straight to your inbox.</p><EmailSignup compact/><a class="signup-fallback" href={site.newsletter}>Prefer Substack? Follow us there ↗</a></div></div><div class="hero-art catalina-hero-art"><a href={`/books/${featured.slug}/`} aria-label={`Explore ${featured.title}`}><img src={featured.cover} alt="Catalina by Samara Bellingham — The Sailor and the Showgirl, Book Three." width="1000" height="1600" fetchpriority="high"/></a></div></section>
+ <section class="hero wrap"><div class="hero-art catalina-hero-art"><a href={`/books/${featured.slug}/`} aria-label={`Explore ${featured.title}`}><img src={featured.cover} alt="Catalina by Samara Bellingham — The Sailor and the Showgirl, Book Three." width="1000" height="1600" fetchpriority="high"/></a></div><div class="hero-copy"><p class="eyebrow"><span class="tiny-rule"></span> Coming December 10, 2026</p><h1>Catalina.<br/><em>Shall we dance?</em></h1><p class="hero-intro">Betty has had enough of waiting for the nightclub to reopen. Catalina has a ballroom. Join Betty Boop and Popeye for an island adventure of romance, mischief, and unexpected discoveries.</p><aside class="hero-excerpt" aria-label="Catalina excerpt"><p class="eyebrow">A taste of Chapter One</p><p>{catalinaExcerpt.paragraphs[0]}</p><a class="text-link" href="/books/catalina/#read-excerpt">Read the excerpt →</a></aside><div class="hero-actions"><a class="button" href="/books/catalina/">Discover Catalina — out December 10</a><a class="text-link" href="https://www.amazon.com/dp/B0HMMBC8WV">Preorder Kindle on Amazon ↗</a><a class="text-link" href="/books/the-hottest-day-of-the-year/">Discover The Hottest Day of the Year</a><a class="text-link" href="/series/the-magic-library-club/">Explore The Magic Library Club</a><a class="text-link" href="#wednesdays-with-wes">Wednesdays with Wes — free until January 1, 2027 ↓</a><a class="text-link" href="#sundays-with-samara">Sundays with Samara — free until January 1, 2027 ↓</a></div><div class="hero-credit"><span class="eyebrow">Featured book</span><p class="fine" style="margin-bottom:8px">The Sailor &amp; the Showgirl · Book Three · Kindle release December 10, 2026</p><span><a href={`/books/${featured.slug}/`}>{featured.title}</a> <span aria-hidden="true">/</span> {featured.author}</span></div><div class="hero-signup" id="subscribe"><p class="eyebrow">New books. Straight to your inbox.</p><EmailSignup compact/><a class="signup-fallback" href={site.newsletter}>Prefer Substack? Follow us there ↗</a></div></div></section>
  <div class="serial-pair wrap"><WednesdaySerial/><SundaySerial/></div>
  <JaneTrilogy/><SailorShowgirl/><div class="brand-rule"><div class="wrap"><span>Respect the source.</span><span>Respect the genre.</span><span>Make something new.</span><span class="rule-star" aria-hidden="true">✦</span></div></div>
  <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">Find your next story</p><h2>On the bookshelf.</h2></div><a class="text-link" href="/books/">All books <span aria-hidden="true">→</span></a></div><div class="book-grid">{books.filter(b=>b.status==='available').map(b=><BookCard book={b}/>)}<TaasBookCard/><AgmkBookCard/></div></section>
@@ -37,9 +38,18 @@ const featured=books.find(b=>b.slug===site.featured)!;
 </style>
 
 <style>
-.hero:has(.catalina-hero-art){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:50px}
-.hero .catalina-hero-art{width:100%;max-width:400px;padding:0;background:transparent;align-self:start;margin-top:12px}
+.hero:has(.catalina-hero-art){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy art";gap:50px}
+.hero-copy{grid-area:copy;min-width:0}
+.hero .catalina-hero-art{grid-area:art;width:100%;max-width:400px;padding:0;background:transparent;justify-self:center;align-self:start;margin:0 auto}
 .catalina-hero-art img{display:block;width:100%;height:auto;object-fit:contain;box-shadow:0 12px 30px #14233130}
-@media(max-width:959px){.hero:has(.catalina-hero-art){grid-template-columns:1fr}.hero .catalina-hero-art{max-width:400px;justify-self:center}}
-@media(max-width:650px){.hero .catalina-hero-art{width:100%;max-width:340px;padding:0}}
+.hero-excerpt{border-left:2px solid var(--brass);padding-left:20px;margin-block:24px}
+.hero-excerpt .eyebrow{margin-bottom:10px}.hero-excerpt p:not(.eyebrow){font-family:var(--serif);font-size:18px;line-height:1.55;margin-bottom:8px}
+@media(max-width:959px){
+ .hero:has(.catalina-hero-art){display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "copy";gap:24px;padding-top:20px}
+ .hero .catalina-hero-art{width:min(100%,240px);max-width:240px}
+ .catalina-hero-art img{max-height:36svh;width:auto;max-width:100%;margin-inline:auto}
+ .hero-copy{width:100%}.hero h1{font-size:clamp(34px,6vw,48px);margin-bottom:16px}
+ .hero-copy>.eyebrow{margin-bottom:12px}.hero-intro{font-size:18px;margin-bottom:16px}
+ .hero-excerpt{margin-block:18px}
+}
 </style>
