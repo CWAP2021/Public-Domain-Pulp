@@ -1,0 +1,33 @@
+{
+  "id": "catalina-paperback",
+  "bookId": "catalina",
+  "format": "paperback",
+  "language": "en",
+  "publicationStatus": "available",
+  "publicationDate": "2026-12-10",
+  "retailerPublisherCredit": null,
+  "isbn13": null,
+  "asin": "B0HV37H7X6",
+  "pageCount": null,
+  "links": [
+    {
+      "label": "Paperback on Amazon",
+      "url": "https://www.amazon.com/dp/B0HV37H7X6",
+      "kind": "retailer",
+      "verification": "destination-verified",
+      "checkedOn": "2026-12-14",
+      "sourceIds": [
+        "publisher-direction"
+      ]
+    }
+  ],
+  "approval": {
+    "state": "fact-checked",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Publisher confirmed paperback availability; live paperback ASIN B0HV37H7X6 observed in publisher KDP bookshelf during December 14 session. No ISBN or page count inferred."
+  },
+  "sourceIds": [
+    "publisher-direction"
+  ]
+}

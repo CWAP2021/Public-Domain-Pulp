@@ -3,7 +3,7 @@
   "bookId": "catalina",
   "format": "kindle",
   "language": "en",
-  "publicationStatus": "preorder",
+  "publicationStatus": "available",
   "publicationDate": "2026-12-10",
   "retailerPublisherCredit": null,
   "isbn13": null,
@@ -11,7 +11,7 @@
   "pageCount": null,
   "links": [
     {
-      "label": "Preorder Kindle on Amazon",
+      "label": "Kindle on Amazon",
       "url": "https://www.amazon.com/dp/B0HMMBC8WV",
       "kind": "retailer",
       "verification": "destination-verified",
@@ -25,7 +25,7 @@
     "state": "fact-checked",
     "approvedBy": null,
     "approvedOn": null,
-    "notes": "Release date confirmed directly by publisher on 2026-10-22. Previously verified retailer link and preorder status retained."
+    "notes": "Publisher confirmed availability December 15, 2026. Kindle release December 10, 2026; existing verified ASIN retained."
   },
   "sourceIds": [
     "retailer-catalina-kindle"
