@@ -1,4 +1,5 @@
 ---
+import AgmkGiveawaySignup from '../../components/AgmkGiveawaySignup.astro';
 import BookExcerpt from '../../components/BookExcerpt.astro';
 import excerpt from '../../../content/excerpts/a-good-man-to-know-sample.json';
 import giveaway from '../../../content/features/agmk-giveaway.json';
@@ -20,8 +21,7 @@ const schema={'@context':'https://schema.org','@type':'Book',name:'A Good Man to
    {giveaway.showBox&&<section class="download-offer" aria-labelledby="offer-title">
     <h2 id="offer-title">Free EPUB from December 15</h2>
     <p id="offer-status">The complete EPUB giveaway runs December 15–31, 2026. It opens at midnight Paris time on December 15 and closes as January 1 begins.</p>
-    <div id="agmk-download"></div>
-    <noscript><p>Enable JavaScript to check download availability, or keep reading the free serial below.</p></noscript>
+    <div id="agmk-download" hidden><AgmkGiveawaySignup id="agmk-book-signup"/></div>
    </section>}
    <section aria-labelledby="latest-episode-title" class="serial-latest">
     <p class="eyebrow">Wednesdays with Wes · Latest installment</p>
@@ -40,15 +40,18 @@ const schema={'@context':'https://schema.org','@type':'Book',name:'A Good Man to
  if(document.getElementById('agmk-download')) fetch('/api/agmk-offer',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(offer=>{
   if(!offer)return;
   const title=document.getElementById('offer-title'),status=document.getElementById('offer-status'),container=document.getElementById('agmk-download');
+  if(container)container.hidden=!offer.active;
   if(offer.active&&container){
    if(title)title.textContent='Your free EPUB';
-   if(status)status.textContent='Free through December 31, 2026. Download the complete novella below.';
-   const link=document.createElement('a');link.href='/downloads/a-good-man-to-know.epub';link.className='button';link.textContent='Download the free EPUB';link.setAttribute('download','A_Good_Man_to_Know_Wes_Hamilton.epub');container.replaceChildren(link);
+   if(status)status.textContent='Free through December 31, 2026. Enter your email below and we’ll send you the complete novella.';
+   container.hidden=false;
+  }else if(!offer.ready && Date.now()>=Date.parse(offer.startsAt) && Date.now()<Date.parse(offer.expiresAt)){
+   if(status)status.textContent='The EPUB is temporarily unavailable. Please try again shortly.';
   }else if(Date.now()>=Date.parse(offer.expiresAt)){
    if(title)title.textContent='The free EPUB promotion has ended';
    if(status)status.textContent='Thank you for reading. Explore Calder City for more stories.';
   }
- }).catch(()=>{});
+ }).catch(()=>{const status=document.getElementById('offer-status');if(status)status.textContent='We could not check download availability. Please refresh or try again shortly. The giveaway runs December 15–31, 2026.';});
 </script>
 <style>
 .serial-latest{border-top:1px solid var(--line);padding-top:28px;margin-top:28px}.serial-latest h2{font-size:30px}

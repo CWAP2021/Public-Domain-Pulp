@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {signupResponse} from '../../netlify/lib/agmk-signup.mjs';
+const make=(body='email=reader%40example.com&consent=yes',origin='https://publicdomainpulp.net')=>new Request('https://publicdomainpulp.net/api/giveaways/agmk/signup',{method:'POST',headers:{Origin:origin},body});
+const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
+let calls=[];
+const provider=async(url,opts={})=>{calls.push([url,opts]);return response({id:'contact',status:'SUBSCRIBED',tags:[]});};
+assert.equal((await signupResponse(make(),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:provider})).status,200);
+assert.equal(calls.length,2);const create=JSON.parse(calls[0][1].body),update=JSON.parse(calls[1][1].body);
+assert.equal(create.status,undefined);assert.equal(create.tags,undefined);assert.deepEqual(update.tags,{'AGMK-free-EPUB':true});assert.equal(update.status,undefined);
+calls=[];assert.equal((await signupResponse(make('email=x&consent=yes'),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:provider})).status,400);assert.equal(calls.length,0);
+assert.equal((await signupResponse(make(undefined,'https://evil.example'),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:provider})).status,403);
+assert.equal((await signupResponse(make(),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',now:Date.parse('2026-12-31T23:00:00Z'),fetcher:provider})).status,410);
+assert.equal((await signupResponse(make('email=a%40example.com&consent=yes&website=bot'),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:provider})).status,200);assert.equal(calls.length,0);
+const existing=(status)=>async(url,opts={})=>{calls.push([url,opts]);return opts.method==='POST'?response({error:{code:'MEMBER_EXISTS_WITH_EMAIL_ADDRESS'}},400):response({id:'existing',status,tags:[]});};
+calls=[];assert.equal((await signupResponse(make(),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:existing('SUBSCRIBED')})).status,200);assert.equal(calls.length,3);assert.equal(JSON.parse(calls[2][1].body).status,undefined);
+calls=[];assert.equal((await signupResponse(make(),{now:Date.parse('2026-12-15T00:00:00+01:00'),apiKey:'private',fetcher:existing('UNSUBSCRIBED')})).status,200);assert.equal(calls.length,2);
+calls=[];assert.equal((await signupResponse(make(),{apiKey:'private',now:Date.parse('2026-12-14T22:59:59Z'),fetcher:provider})).status,404);assert.equal(calls.length,0);
+console.log('AGMK signup checks passed: consent, origin, expiry, honeypot, list-default confirmation, new and existing subscribers, no resubscription, tag-only update.');

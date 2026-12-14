@@ -1,5 +1,5 @@
 {
   "id": "agmk-giveaway",
-  "showBox": false,
-  "note": "Keep the public giveaway box hidden until the publisher authorizes its December 15 launch."
+  "showBox": true,
+  "note": "December 15 release batch only. Prepared locally December 13; do not push or deploy until launch is authorized."
 }
