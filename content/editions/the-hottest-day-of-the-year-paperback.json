@@ -1,0 +1,33 @@
+{
+  "id": "the-hottest-day-of-the-year-paperback",
+  "bookId": "the-hottest-day-of-the-year",
+  "format": "paperback",
+  "language": "en",
+  "publicationStatus": "available",
+  "publicationDate": "2026-12-01",
+  "retailerPublisherCredit": null,
+  "isbn13": null,
+  "asin": "B0HSHS3CPN",
+  "pageCount": null,
+  "links": [
+    {
+      "label": "Paperback on Amazon",
+      "url": "https://www.amazon.com/dp/B0HSHS3CPN",
+      "kind": "retailer",
+      "verification": "destination-verified",
+      "checkedOn": "2026-12-14",
+      "sourceIds": [
+        "publisher-direction"
+      ]
+    }
+  ],
+  "approval": {
+    "state": "fact-checked",
+    "approvedBy": null,
+    "approvedOn": null,
+    "notes": "Publisher confirmed December 1 launch. Both formats and these ASINs observed live in signed-in KDP bookshelf December 14, 2026. No ISBN, page count or retail price inferred."
+  },
+  "sourceIds": [
+    "publisher-direction"
+  ]
+}

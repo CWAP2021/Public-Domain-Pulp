@@ -2,15 +2,15 @@
   "id": "wednesdays-with-wes",
   "title": "A Good Man to Know",
   "schedule": "Wednesdays with Wes",
-  "description": "A historical crime novella featuring Hal Wagner, by Wes Hamilton, serialized in eight parts through Wednesdays with Wes. All episodes are free to read until January 1, 2027.",
-  "url": "https://publicdomainpulppress.substack.com/p/like-a-son-tales-from-calder-city",
-  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026. Episode Seven verified against the public Substack feed December 9, 2026 (published December 8).",
-  "status": "ongoing",
+  "description": "A complete historical crime novella in eight episodes featuring Hal Wagner, by Wes Hamilton. Read all eight installments through Wednesdays with Wes, free until January 1, 2027.",
+  "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-a-good-man",
+  "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026. Episode Seven verified against the public Substack feed December 9, 2026 (published December 8). Finale publication verified against public Substack feed December 17, 2026; Episode Eight title transcribed from the publisher-approved promotional EPUB.",
+  "status": "complete",
   "launchDate": "2026-10-28",
   "launchTime": null,
   "launchTimezone": null,
   "authorId": "wes-hamilton",
-  "latestEpisode": 7,
+  "latestEpisode": 8,
   "episodes": [
     {
       "number": 1,
@@ -60,6 +60,13 @@
       "url": "https://publicdomainpulppress.substack.com/p/like-a-son-tales-from-calder-city",
       "date": "2026-12-08",
       "accessLabel": "Free to read until January 1, 2027"
+    },
+    {
+      "number": 8,
+      "title": "A Matter Already Decided (Finale)",
+      "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-a-good-man",
+      "date": "2026-12-16",
+      "accessLabel": "Free to read until January 1, 2027"
     }
   ],
   "collectionAnnouncement": "Get the complete A Good Man to Know: Tales from Calder City novella by Wes Hamilton free as an EPUB December 15–31, 2026. You can also follow the free serial installments. After the giveaway, the Amazon edition is planned at 99 cents.",
@@ -69,5 +76,6 @@
   "promoImageWidth": 800,
   "promoImageHeight": 1280,
   "collectionHeading": "Free EPUB · December 15–31",
-  "collectionUrl": "/books/a-good-man-to-know/"
+  "collectionUrl": "/books/a-good-man-to-know/",
+  "latestDescription": "Hal Wagner has spent years making himself indispensable. In the gripping finale of A Good Man to Know, Charles Merriweather decides his future."
 }

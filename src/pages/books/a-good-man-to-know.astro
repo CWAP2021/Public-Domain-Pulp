@@ -8,7 +8,7 @@ import feature from '../../../content/features/wednesdays-with-wes.json';
 const latest=feature.episodes.find(episode=>episode.number===feature.latestEpisode)!;
 const schema={'@context':'https://schema.org','@type':'Book',name:'A Good Man to Know',author:{'@type':'Person',name:'Wes Hamilton'},isPartOf:{'@type':'BookSeries',name:'Tales from Calder City'},inLanguage:'en',url:'https://publicdomainpulp.net/books/a-good-man-to-know/'};
 ---
-<Layout title="A Good Man to Know — Tales from Calder City" description="A historical crime novella featuring Hal Wagner, by Wes Hamilton. Read the free serial; the complete EPUB giveaway opens December 15, 2026." image={feature.promoImage} schema={schema}>
+<Layout title="A Good Man to Know — Tales from Calder City" description="A historical crime novella featuring Hal Wagner, by Wes Hamilton. Get the complete free EPUB by email through December 31, 2026, or read the finished eight-part serial." image={feature.promoImage} schema={schema}>
  <section class="book-detail wrap">
   <div class="book-detail-art"><img src={feature.promoImage} alt={feature.promoImageAlt} width={feature.promoImageWidth} height={feature.promoImageHeight} fetchpriority="high"/></div>
   <div class="book-detail-copy">
@@ -17,16 +17,16 @@ const schema={'@context':'https://schema.org','@type':'Book',name:'A Good Man to
    <p>By <a href="/authors/wes-hamilton/">Wes Hamilton</a></p>
    <p><a class="text-link" href="#read-excerpt">Read an excerpt ↓</a></p>
    <p class="book-hook">In Calder City, love is not the same as forgiveness.</p>
-   <p>A historical crime novella featuring Hal Wagner, serialized in eight parts through Wednesdays with Wes.</p>
+   <p>A complete historical crime novella featuring Hal Wagner. Read all eight episodes through Wednesdays with Wes, or request the complete free EPUB below.</p>
    {giveaway.showBox&&<section class="download-offer" aria-labelledby="offer-title">
-    <h2 id="offer-title">Free EPUB from December 15</h2>
-    <p id="offer-status">The complete EPUB giveaway runs December 15–31, 2026. It opens at midnight Paris time on December 15 and closes as January 1 begins.</p>
+    <h2 id="offer-title">Your free EPUB by email</h2>
+    <p id="offer-status">Enter your email below to request the complete novella. Free through December 31, 2026. The promotion closes at midnight Paris time as January 1 begins.</p>
     <div id="agmk-download" hidden><AgmkGiveawaySignup id="agmk-book-signup"/></div>
    </section>}
    <section aria-labelledby="latest-episode-title" class="serial-latest">
     <p class="eyebrow">Wednesdays with Wes · Latest installment</p>
     <h2 id="latest-episode-title">Episode {latest.number}: {latest.title}</h2>
-    <p>A young man trusts Hal Wagner with his future. Hal knows exactly what a promise is worth.</p>
+    <p>{feature.latestDescription}</p>
     <p><a class="button" href={latest.url}>Read Episode {latest.number}: {latest.title} ↗</a></p>
     <p><a class="text-link" href={feature.episodes[0].url}>Start with Episode One →</a></p>
    </section>
