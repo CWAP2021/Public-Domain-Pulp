@@ -1,0 +1,17 @@
+---
+import offer from '../../content/features/taas-spanish-giveaway.json';
+---
+{offer.showBox&&<section class="section wrap top-border" lang="es" aria-labelledby="taas-es-title">
+ <p class="eyebrow">Samara Bellingham · Edición en español</p>
+ <h2 id="taas-es-title">{offer.title}</h2>
+ <p>Lee la edición en español de <em>There’s Always Another Ship</em>.</p>
+ <div data-spanish-offer>
+  <p>EPUB gratis hasta el 31 de diciembre de 2026. La promoción termina a medianoche, hora de París.</p>
+  <a class="button" href="https://publicdomainpulp.net/downloads/theres-always-another-ship-es.epub">Descargar el EPUB en español</a>
+ </div>
+</section>}
+<script>
+fetch('/api/taas-es-offer',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(offer=>{
+ if(offer&&!offer.active){const box=document.querySelector('[data-spanish-offer]');if(box)box.textContent='La promoción gratuita ha terminado.';}
+}).catch(()=>{});
+</script>

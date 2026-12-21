@@ -1,4 +1,5 @@
 ---
+import SpanishTaasGiveaway from '../../components/SpanishTaasGiveaway.astro';
 import GiveawaySignup from '../../components/GiveawaySignup.astro';
 import Layout from '../../layouts/Layout.astro';
 const download='https://publicdomainpulp.net/downloads/theres-always-another-ship.epub';
@@ -24,6 +25,7 @@ const schema={'@context':'https://schema.org','@type':'Book',name:'There’s Alw
    <p><a class="text-link" href="https://publicdomainpulppress.substack.com/p/sundays-with-samara-theres-always">Read Chapter One on Substack</a></p>
   </div>
  </section>
+ <SpanishTaasGiveaway/>
 </Layout>
 <script>
  fetch('/api/taas-offer',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(offer=>{

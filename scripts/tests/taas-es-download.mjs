@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {offerResponse,expiresAt,downloadPath} from '../../netlify/lib/taas-es-offer.mjs';
+import {countDownload} from '../../netlify/lib/taas-es-download-counter.mjs';
+const bytes=Buffer.from('test EPUB response');
+const request=new Request('https://publicdomainpulp.net'+downloadPath);
+const response=await offerResponse(request,{now:expiresAt-1,loadEpub:()=>bytes});
+assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.clone().arrayBuffer()),bytes);
+const events=new Map(),store={setJSON:async(k,v)=>events.set(k,v)};
+await countDownload(request,response,{store});assert.equal(events.size,1);assert.ok([...events.keys()][0].startsWith('taas-es/'));
+const expired=await offerResponse(request,{now:expiresAt,loadEpub:()=>{throw Error('Must not load expired EPUB');}});
+assert.equal(expired.status,410);await countDownload(request,expired,{store});
+await countDownload(new Request(request.url,{method:'HEAD'}),response,{store});assert.equal(events.size,1);
+console.log('Spanish EPUB bytes, separate counter, HEAD exclusion and exact expiry checks passed.');
