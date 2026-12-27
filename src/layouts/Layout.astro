@@ -4,36 +4,46 @@ import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-600.css';
+import {languages,chrome} from '../data/languages';
 import {site,searchIndexingEnabled} from '../data/catalog';
 const {title='New stories. Familiar characters.',description='Original genre fiction from Public Domain Pulp. Explore romantic adventures, time-travel romance, and noir mysteries.',image='/social/publisher.jpg',schema,type='website',noindex=false}=Astro.props;
 const path=Astro.url.pathname;
+const lang: 'en'|'fr'|'es'=path.startsWith('/fr/')?'fr':path.startsWith('/es/')?'es':'en';
+const text=chrome[lang];
+const language=languages.find(l=>l.code===lang)!;
+const homepage=['/','/fr/','/es/'].includes(path);
+const basePath=path.replace(/^\/(fr|es)\//,'/');
+const translatedBook=['/books/theres-always-another-ship/','/books/a-good-man-to-know/'].includes(basePath);
+const alternatePath=(code:string)=>translatedBook?(code==='en'?basePath:`/${code}${basePath}`):languages.find(l=>l.code===code)!.home;
 const indexable=searchIndexingEnabled&&!noindex&&!['/404.html','/contact/thanks/'].includes(path);
 const canonical=new URL(path,site.url).href;
 const nav=[['Books','/books/'],['Series','/series/'],['For Kids','/imprints/childrens-imprint/'],['About','/about/'],['Journal','/journal/'],['Community','/community/']];
+const localizedNav=nav.map(([,href],i)=>[text.labels[i],href]);
 const active=(href:string)=>path.startsWith(href);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
  <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title.endsWith(' | Public Domain Pulp')?title:`${title} | Public Domain Pulp`}</title><meta name="description" content={description}/>
-  <meta name="robots" content={indexable?'index,follow':'noindex,follow'}/><link rel="canonical" href={canonical}/>
+  <meta name="robots" content={indexable?'index,follow':'noindex,follow'}/><link rel="canonical" href={canonical}/>{(homepage||translatedBook)&&<>{languages.map(l=><link rel="alternate" hreflang={l.code} href={new URL(alternatePath(l.code),site.url).href}/>)}<link rel="alternate" hreflang="x-default" href={new URL(translatedBook?basePath:'/',site.url).href}/></>}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta name="theme-color" content="#142331"/>
   <meta property="og:type" content={type}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={site.name}/><meta property="og:image" content={new URL(image,site.url).href}/><meta property="og:image:alt" content={title}/>
-  <meta property="og:locale" content="en_US"/><meta name="twitter:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL(image,site.url).href}/>
+  <meta property="og:locale" content={language.locale}/><meta name="twitter:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL(image,site.url).href}/>
   <script type="application/ld+json" set:html={JSON.stringify(schema||{'@context':'https://schema.org','@type':'Organization',name:site.name,url:site.url,sameAs:[site.profile]}).replace(/</g,'\\u003c')}/>
  </head>
  <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{text.skip}</a>
   {!searchIndexingEnabled&&<div class="preview-bar">Publisher preview <span>·</span> Prepared for editorial approval</div>}
   <header class="site-header wrap">
-   <a class="wordmark" href="/" aria-label="Public Domain Pulp home"><span>PUBLIC DOMAIN</span><strong>PULP<span class="brand-dot">.</span></strong></a>
-   <a class="header-subscribe" href="/community/#subscribe">Subscribe</a>
-   <button class="menu-button" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
-   <nav id="navigation" aria-label="Main navigation">{nav.map(([label,href])=><a href={href} aria-current={active(href)?'page':undefined}>{label}</a>)}<a class="button small" href="/community/#subscribe">Subscribe <span aria-hidden="true">↗</span></a></nav>
+   <a class="wordmark" href={language.home} aria-label={text.home}><span>PUBLIC DOMAIN</span><strong>PULP<span class="brand-dot">.</span></strong></a>
+   <a class="header-subscribe" href="/community/#subscribe">{text.subscribe}</a>
+   <button class="menu-button" aria-controls="navigation" aria-expanded="false" hidden>{text.menu} <span aria-hidden="true">☰</span></button>
+   <nav id="navigation" aria-label={text.navigation}>{localizedNav.map(([label,href])=><a href={href} hreflang="en" aria-label={lang==='en'?undefined:`${label} (${text.english})`} aria-current={active(href)?'page':undefined}>{label}</a>)}<a class="button small" href="/community/#subscribe">{text.subscribe} <span aria-hidden="true">↗</span></a></nav>
+   <nav class="language-switcher" aria-label={text.language}>{languages.map(l=><a href={alternatePath(l.code)} lang={l.code} hreflang={l.code} aria-current={l.code===lang?'page':undefined} aria-label={(homepage||translatedBook)?l.name:`${l.name} — ${l.code==='fr'?'Accueil':l.code==='es'?'Inicio':'Home'}`}>{l.short}</a>)}</nav>
   </header>
   <main id="main"><slot/></main>
-  <footer class="site-footer"><div class="wrap footer-grid"><div><a class="footer-brand" href="/">PUBLIC DOMAIN PULP.</a><p>Respect the source.<br/>Respect the genre.<br/>Make something new.</p></div><nav aria-label="Footer navigation">{nav.map(([label,href])=><a href={href}>{label}</a>)}<a href="/friends/">Friends of Public Domain Pulp</a></nav><div><p class="eyebrow">Stay in the story</p><a class="footer-link" href="/community/#subscribe">Join our email mailing list →</a><br/><a class="footer-link" href={site.newsletter}>Public Domain Pulp on Substack ↗</a><p class="fine">Human-directed. AI-assisted.<br/><a href="/about/#process">How we make the books</a></p></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Public Domain Pulp</span><div><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap footer-grid"><div><a class="footer-brand" href={language.home}>PUBLIC DOMAIN PULP.</a><p>{text.source}<br/>{text.genre}<br/>{text.new}</p></div><nav aria-label={text.footer}>{localizedNav.map(([label,href])=><a href={href}>{label}</a>)}<a href="/friends/">{text.friends}</a></nav><div><p class="eyebrow">{text.stay}</p><a class="footer-link" href="/community/#subscribe">{text.join} →</a><br/><a class="footer-link" href={site.newsletter}>Public Domain Pulp on Substack ↗</a><p class="fine">{text.ai}<br/><a href="/about/#process">{text.process}</a></p></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Public Domain Pulp</span><div><a href="/privacy/">{text.privacy}</a><a href="/accessibility/">{text.accessibility}</a><a href="/contact/">{text.contact}</a></div></div></footer>
   <script>
    const menu=document.querySelector<HTMLButtonElement>('.menu-button');
    const nav=document.querySelector<HTMLElement>('#navigation');
@@ -48,3 +58,9 @@ const active=(href:string)=>path.startsWith(href);
   </script>
  </body>
 </html>
+
+<style>
+.language-switcher{display:flex;gap:2px;flex-shrink:0;align-items:center}.language-switcher a{font-size:13px;font-weight:600;min-width:36px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.language-switcher a[aria-current=page]{color:var(--red);text-decoration:underline;text-underline-offset:6px}.site-header{flex-wrap:wrap;column-gap:18px}#navigation{gap:18px}
+@media(max-width:959px){.language-switcher{margin-left:auto}.site-header{gap:12px}.language-switcher a{min-width:34px}.wordmark{margin-right:auto}}
+@media(max-width:480px){.language-switcher{order:5;width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:4px} }
+</style>

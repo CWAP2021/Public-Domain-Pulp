@@ -1,0 +1,10 @@
+export const languages = [
+ {code:'en',name:'English',short:'EN',home:'/',locale:'en_US'},
+ {code:'fr',name:'Français',short:'FR',home:'/fr/',locale:'fr_FR'},
+ {code:'es',name:'Español',short:'ES',home:'/es/',locale:'es_ES'}
+] as const;
+export const chrome = {
+ en:{skip:'Skip to content',subscribe:'Subscribe',menu:'Menu',navigation:'Main navigation',footer:'Footer navigation',home:'Public Domain Pulp home',language:'Choose language',labels:['Books','Series','For Kids','About','Journal','Community'],stay:'Stay in the story',join:'Join our email mailing list',source:'Respect the source.',genre:'Respect the genre.',new:'Make something new.',ai:'Human-directed. AI-assisted.',process:'How we make the books',privacy:'Privacy',accessibility:'Accessibility',contact:'Contact',friends:'Friends of Public Domain Pulp',english:''},
+ fr:{skip:'Aller au contenu',subscribe:'S’abonner',menu:'Menu',navigation:'Navigation principale',footer:'Navigation de pied de page',home:'Accueil Public Domain Pulp',language:'Choisir la langue',labels:['Livres','Séries','Jeunesse','À propos','Journal','Communauté'],stay:'Gardez le fil',join:'Recevoir nos nouvelles par e-mail',source:'Respecter l’œuvre d’origine.',genre:'Respecter le genre.',new:'Créer du nouveau.',ai:'Création dirigée par des humains, avec l’aide de l’IA.',process:'Comment nous créons nos livres',privacy:'Confidentialité',accessibility:'Accessibilité',contact:'Contact',friends:'Les amis de Public Domain Pulp',english:'en anglais'},
+ es:{skip:'Saltar al contenido',subscribe:'Suscribirse',menu:'Menú',navigation:'Navegación principal',footer:'Navegación del pie de página',home:'Inicio de Public Domain Pulp',language:'Elegir idioma',labels:['Libros','Series','Infantil','Quiénes somos','Revista','Comunidad'],stay:'Sigue la historia',join:'Recibe nuestras novedades por correo',source:'Respetar la obra original.',genre:'Respetar el género.',new:'Crear algo nuevo.',ai:'Creación dirigida por personas, con ayuda de la IA.',process:'Cómo creamos nuestros libros',privacy:'Privacidad',accessibility:'Accesibilidad',contact:'Contacto',friends:'Amigos de Public Domain Pulp',english:'en inglés'}
+};

@@ -14,12 +14,12 @@ export async function offerResponse(request, { now = Date.now(), loadEpub } = {}
   if (new URL(request.url).pathname === '/api/taas-es-offer') {
     return new Response(request.method === 'HEAD' ? null : JSON.stringify({ active, expiresAt: new Date(expiresAt).toISOString() }), { headers: {...headers, 'Content-Type': 'application/json'} });
   }
-  if (!active) return new Response(request.method === 'HEAD' ? null : 'This free EPUB promotion has ended. Visit https://publicdomainpulp.net/books/theres-always-another-ship/ for book information.', { status: 410, headers: {...headers, 'Content-Type': 'text/plain; charset=utf-8'} });
+  if (!active) return new Response(request.method === 'HEAD' ? null : 'This free EPUB promotion has ended. Visit https://publicdomainpulp.net/es/books/theres-always-another-ship/ for book information.', { status: 410, headers: {...headers, 'Content-Type': 'text/plain; charset=utf-8'} });
   try {
     const bytes = await loadEpub();
     return new Response(request.method === 'HEAD' ? null : bytes, { headers: {...headers,
       'Content-Type': 'application/epub+zip',
-      'Content-Disposition': 'attachment; filename="Siempre_hay_otro_barco_Samara_Bellingham.epub"',
+      'Content-Disposition': 'attachment; filename="Siempre_hay_otro_barco_ES_r2_ARC.epub"',
       'Content-Length': String(bytes.length)
     }});
   } catch {
