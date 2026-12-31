@@ -2,7 +2,7 @@
   "id": "wednesdays-with-wes",
   "title": "A Good Man to Know",
   "schedule": "Wednesdays with Wes",
-  "description": "A complete historical crime novella in eight episodes featuring Hal Wagner, by Wes Hamilton. Read all eight installments through Wednesdays with Wes, free until January 1, 2027.",
+  "description": "A complete historical crime novella in eight episodes featuring Hal Wagner, by Wes Hamilton. Read all eight installments through Wednesdays with Wes.",
   "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-a-good-man",
   "source": "Public Substack archive inspected November 15, 2026. Publisher confirmed all serials are free. Publisher supplied novella title and promotional artwork November 18, 2026. Episode Four title, link and publication date verified against the public Substack RSS feed November 21, 2026. Latest installment verified against the public Substack RSS feed November 29, 2026. Latest installment verified against the public Substack RSS feed December 6, 2026. Episode Seven verified against the public Substack feed December 9, 2026 (published December 8). Finale publication verified against public Substack feed December 17, 2026; Episode Eight title transcribed from the publisher-approved promotional EPUB.",
   "status": "complete",
@@ -17,65 +17,65 @@
       "title": "Where River Meets Rail",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-1",
       "date": "2026-10-28",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 2,
       "title": "You Have My Word",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-two",
       "date": "2026-11-04",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 3,
       "title": "For the Record",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-three",
       "date": "2026-11-11",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 4,
       "title": "In a Sentimental Mood",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-four",
       "date": "2026-11-18",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 5,
       "title": "A Window in the Kitchen",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-episode-five",
       "date": "2026-11-25",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 6,
       "title": "Come Here, Harold",
       "url": "https://publicdomainpulppress.substack.com/p/come-here-harold-tales-from-calder",
       "date": "2026-12-02",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 7,
       "title": "Like a Son",
       "url": "https://publicdomainpulppress.substack.com/p/like-a-son-tales-from-calder-city",
       "date": "2026-12-08",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     },
     {
       "number": 8,
       "title": "A Matter Already Decided (Finale)",
       "url": "https://publicdomainpulppress.substack.com/p/tales-from-calder-city-a-good-man",
       "date": "2026-12-16",
-      "accessLabel": "Free to read until January 1, 2027"
+      "accessLabel": "Read on Substack"
     }
   ],
-  "collectionAnnouncement": "Get the complete A Good Man to Know: Tales from Calder City novella by Wes Hamilton free as an EPUB December 15–31, 2026. You can also follow the free serial installments. After the giveaway, the Amazon edition is planned at 99 cents.",
+  "collectionAnnouncement": "Begin here for US$0.99 in Kindle—or the lowest available price in your market. Discover the story, then explore the series.",
   "seriesLabel": "Tales from Calder City",
   "promoImage": "/covers/a-good-man-to-know-promo.webp",
   "promoImageAlt": "A Good Man to Know: Tales from Calder City by Wes Hamilton. Promotional art advertising a 99-cent Kindle price.",
   "promoImageWidth": 800,
   "promoImageHeight": 1280,
-  "collectionHeading": "Free EPUB · December 15–31",
+  "collectionHeading": "Our 99-cent Kindle entry point",
   "collectionUrl": "/books/a-good-man-to-know/",
   "latestDescription": "Hal Wagner has spent years making himself indispensable. In the gripping finale of A Good Man to Know, Charles Merriweather decides his future."
 }

@@ -1,0 +1,16 @@
+---
+import {entryPoints,entryPromise} from '../data/entry-points';
+const {compact=false}=Astro.props;
+---
+<section class:list={['section','wrap','top-border','entry-promise',compact&&'compact']} id="ninety-nine-cent-promise" aria-labelledby="entry-promise-heading">
+ <p class="eyebrow">Our 99-cent guarantee · Kindle editions</p>
+ <h2 id="entry-promise-heading">A small price.<br/>A whole world to discover.</h2>
+ <p class="large-copy">{entryPromise}</p>
+ <p>You should be able to try a new fictional world without a substantial financial commitment. Start with a novel or novella, meet the characters, and see whether you want to stay.</p>
+ {!compact&&<div class="book-grid entry-grid">{entryPoints.map(book=><article class="book-card"><a class="cover-link" href={`/books/${book.slug}/`}><img src={book.cover} alt={book.title} width={book.width} height={book.height} loading="lazy"/></a><p class="eyebrow">{book.series}</p><h3><a href={`/books/${book.slug}/`}>{book.title}</a></h3><p class="byline">{book.author}</p><p>{book.description}</p><p class="entry-price">US$0.99 Kindle entry point</p><a class="text-link" href={`/books/${book.slug}/`}>Explore the book →</a></article>)}</div>}
+ <div class="format-promise"><h3>More ways to read.</h3><p>We’re committed to bringing every story we publish into paperback, French, and Spanish. That work is underway across the catalogue, with editions arriving as they’re ready.</p></div>
+ <p class="fine">The guarantee covers a designated entry title in each Public Domain Pulp fiction series. It does not mean every book or format costs US$0.99. Local currency, taxes and retailer pricing rules affect the amount shown in your market; check the Kindle listing for the price you will pay. Paperback prices are separate. The Magic Library Club is our children’s range.</p>
+</section>
+<style>
+.entry-promise{background:var(--paper)}.entry-promise>.large-copy{max-width:900px}.entry-grid{margin-block:36px}.entry-price{font-weight:600;color:var(--red)}.entry-grid .eyebrow{margin-top:20px}.compact{padding-block:30px}.compact h2{font-size:30px}
+</style>

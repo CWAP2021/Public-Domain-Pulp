@@ -1,0 +1,16 @@
+---
+const {compact=false}=Astro.props;
+---
+<aside class:list={['omnibus-feature',compact&&'compact']} aria-labelledby={compact?'jane-omnibus-title':'jane-omnibus-feature-title'}>
+ <a class="omnibus-art" href="/books/the-jane-chronicles-omnibus/" aria-label="Explore The Jane Porter Chronicles Omnibus"><img src="/covers/jane-chronicles-omnibus.webp" alt="The Jane Porter Chronicles Omnibus by Samara Bellingham — The Revised Definitive Edition" width="1000" height="1600" loading="lazy"/></a>
+ <div class="omnibus-copy"><p class="eyebrow">Samara Bellingham · The revised definitive edition</p>
+ <h2 id={compact?'jane-omnibus-title':'jane-omnibus-feature-title'}>The Jane Porter Chronicles Omnibus.</h2>
+ <p><em>Tomorrow</em>, <em>The Man from Africa</em>, and <em>A Wilder Tomorrow</em>—Jane’s complete trilogy, brought together in one volume.</p>
+ <p>Begin with <em>Tomorrow</em> as a 99-cent Kindle entry point, or discover the revised definitive edition.</p>
+ <a class="text-link" href="/books/the-jane-chronicles-omnibus/">Explore the omnibus and read an excerpt →</a>
+</div></aside>
+<style>.omnibus-feature{border:1px solid var(--line);padding:32px;margin-top:36px;background:#e9e5db}.omnibus-feature h2{font-size:clamp(28px,4vw,40px)}.omnibus-feature p{max-width:780px}@media(max-width:600px){.omnibus-feature{padding:24px}}</style>
+
+<style>
+.omnibus-feature{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);gap:32px;align-items:start}.omnibus-art img{display:block;width:100%;height:auto}.omnibus-copy{min-width:0}.omnibus-copy h2{overflow-wrap:anywhere}@media(max-width:650px){.omnibus-feature{grid-template-columns:1fr;gap:24px}.omnibus-art{max-width:210px;justify-self:center}}
+</style>

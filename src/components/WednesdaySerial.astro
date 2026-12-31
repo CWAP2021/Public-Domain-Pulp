@@ -1,7 +1,4 @@
 ---
-import AgmkGiveawaySignup from './AgmkGiveawaySignup.astro';
-import agmkGiveaway from '../../content/features/agmk-giveaway.json';
-import GiveawaySignup from './GiveawaySignup.astro';
 import defaultFeature from '../../content/features/wednesdays-with-wes.json';
 const {feature=defaultFeature}=Astro.props;
 const latest=feature.episodes.find((e:any)=>e.number===feature.latestEpisode)!;
@@ -10,8 +7,7 @@ const unit=feature.installmentLabel||'Episode';
 ---
 <section class="section wrap top-border" id={feature.id} aria-labelledby={`${feature.id}-title`}>
  <div class="serial-copy">
-  <p class="eyebrow">{feature.status==='complete'?'Complete serial · Free to read':'Weekly original fiction'}</p>
-  <p class="serial-free-badge">Free until January 1, 2027</p>
+  <p class="eyebrow">{feature.status==='complete'?'Complete serial':'Original fiction'}</p>
   <h2 id={`${feature.id}-title`}>{feature.schedule}</h2>
   <h3>{feature.title}</h3>
   {feature.seriesLabel&&<p class="eyebrow">{feature.seriesLabel}</p>}
@@ -22,10 +18,7 @@ const unit=feature.installmentLabel||'Episode';
    {recent.map((episode:any,index:number)=><a class:list={['button',index>0&&'outline']} href={episode.url}>Read {unit} {episode.number}: {episode.title} ↗</a>)}
   </nav>
   <p>{feature.description}</p>
-  <p class="serial-free-note"><strong>Read free until January 1, 2027. No paid subscription required during this period.</strong></p>
-  {feature.collectionAnnouncement&&<aside class="serial-collection"><p class="eyebrow">{feature.collectionHeading||'Coming to Kindle & Kindle Unlimited'}</p><p>{feature.collectionAnnouncement}</p>{feature.collectionUrl&&<a class="text-link" href={feature.collectionUrl}>Explore the novella and free EPUB</a>}</aside>}
-  {feature.id==='sundays-with-samara'&&<GiveawaySignup id="taas-home-signup" compact/>}
-  {feature.id==='wednesdays-with-wes'&&agmkGiveaway.showBox&&<AgmkGiveawaySignup id="agmk-home-signup" compact/>}
+  {feature.collectionAnnouncement&&<aside class="serial-collection"><p class="eyebrow">{feature.collectionHeading||'An affordable way into the series'}</p><p>{feature.collectionAnnouncement}</p>{feature.collectionUrl&&<a class="text-link" href={feature.collectionUrl}>Explore the novella</a>}</aside>}
  </div>
 </section>
 

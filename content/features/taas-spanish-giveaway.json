@@ -1,6 +1,6 @@
 {
   "id": "taas-es",
-  "showBox": true,
+  "showBox": false,
   "ready": true,
   "title": "Siempre hay otro barco",
   "opensAt": null,
