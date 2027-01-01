@@ -4,19 +4,20 @@ import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-600.css';
+import {cleanPath,languageAlternates,pageBook,structuredPage} from '../data/seo';
 import {languages,chrome} from '../data/languages';
 import {site,searchIndexingEnabled} from '../data/catalog';
-const {title='New stories. Familiar characters.',description='Original genre fiction from Public Domain Pulp. Explore romantic adventures, time-travel romance, and noir mysteries.',image='/social/publisher.jpg',schema,type='website',noindex=false}=Astro.props;
-const path=Astro.url.pathname;
+const {title='New stories. Familiar characters.',description='Original genre fiction from Public Domain Pulp. Explore romantic adventures, time-travel romance, and noir mysteries.',image,schema,type='website',noindex=false}=Astro.props;
+const path=/^\/404\/?$/.test(Astro.url.pathname)?'/404.html':cleanPath(Astro.url.pathname);
 const lang: 'en'|'fr'|'es'=path.startsWith('/fr/')?'fr':path.startsWith('/es/')?'es':'en';
 const text=chrome[lang];
 const language=languages.find(l=>l.code===lang)!;
-const homepage=['/','/fr/','/es/'].includes(path);
-const basePath=path.replace(/^\/(fr|es)\//,'/');
-const frenchCalder=basePath==='/books/familiar-faces-dirty-business/';
-const translatedBook=frenchCalder||['/books/theres-always-another-ship/','/books/a-good-man-to-know/'].includes(basePath);
-const alternateLanguages=languages;
-const alternatePath=(code:string)=>translatedBook?(code==='en'?basePath:`/${code}${basePath}`):languages.find(l=>l.code===code)!.home;
+const alternates=languageAlternates(path);
+const alternatePath=(code:string)=>alternates.find(l=>l.code===code)?.path||languages.find(l=>l.code===code)!.home;
+const automaticBook=pageBook(path,lang,title,description);
+const shareImage=image||automaticBook?.image||(['/', '/fr/', '/es/'].includes(path)?'/covers/familiar-faces-dirty-business.webp':'/social/publisher.jpg');
+const shareType=automaticBook?'book':type;
+const pageSchema=structuredPage({path,lang,title,description,image:shareImage,schema});
 const indexable=searchIndexingEnabled&&!noindex&&!['/404.html','/contact/thanks/'].includes(path);
 const canonical=new URL(path,site.url).href;
 const nav=[['Books','/books/'],['Series','/series/'],['For Kids','/imprints/childrens-imprint/'],['About','/about/'],['Journal','/journal/'],['Community','/community/']];
@@ -28,11 +29,11 @@ const active=(href:string)=>path.startsWith(href);
  <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title.endsWith(' | Public Domain Pulp')?title:`${title} | Public Domain Pulp`}</title><meta name="description" content={description}/>
-  <meta name="robots" content={indexable?'index,follow':'noindex,follow'}/><link rel="canonical" href={canonical}/>{(homepage||translatedBook)&&<>{alternateLanguages.map(l=><link rel="alternate" hreflang={l.code} href={new URL(alternatePath(l.code),site.url).href}/>)}<link rel="alternate" hreflang="x-default" href={new URL(translatedBook?basePath:'/',site.url).href}/></>}
+  <meta name="robots" content={indexable?'index,follow':'noindex,follow'}/><link rel="canonical" href={canonical}/>{alternates.map(alternate=><link rel="alternate" hreflang={alternate.code} href={new URL(alternate.path,site.url).href}/>)}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta name="theme-color" content="#142331"/>
-  <meta property="og:type" content={type}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={site.name}/><meta property="og:image" content={new URL(image,site.url).href}/><meta property="og:image:alt" content={title}/>
-  <meta property="og:locale" content={language.locale}/><meta name="twitter:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL(image,site.url).href}/>
-  <script type="application/ld+json" set:html={JSON.stringify(schema||{'@context':'https://schema.org','@type':'Organization',name:site.name,url:site.url,sameAs:[site.profile]}).replace(/</g,'\\u003c')}/>
+  <meta property="og:type" content={shareType}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={site.name}/><meta property="og:image" content={new URL(shareImage,site.url).href}/><meta property="og:image:alt" content={title}/>
+  <meta property="og:locale" content={language.locale}/>{alternates.filter(l=>l.code!==lang&&l.code!=='x-default').map(l=><meta property="og:locale:alternate" content={languages.find(language=>language.code===l.code)!.locale}/>)}<meta name="twitter:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL(shareImage,site.url).href}/>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema).replace(/</g,'\\u003c')}/>
  </head>
  <body>
   <a class="skip" href="#main">{text.skip}</a>
@@ -42,7 +43,7 @@ const active=(href:string)=>path.startsWith(href);
    <a class="header-subscribe" href="/community/#subscribe">{text.subscribe}</a>
    <button class="menu-button" aria-controls="navigation" aria-expanded="false" hidden>{text.menu} <span aria-hidden="true">☰</span></button>
    <nav id="navigation" aria-label={text.navigation}>{localizedNav.map(([label,href])=><a href={href} hreflang="en" aria-label={lang==='en'?undefined:`${label} (${text.english})`} aria-current={active(href)?'page':undefined}>{label}</a>)}<a class="button small" href="/community/#subscribe">{text.subscribe} <span aria-hidden="true">↗</span></a></nav>
-   <nav class="language-switcher" aria-label={text.language}>{languages.map(l=><a href={alternatePath(l.code)} lang={l.code} hreflang={l.code} aria-current={l.code===lang?'page':undefined} aria-label={(homepage||translatedBook)?l.name:`${l.name} — ${l.code==='fr'?'Accueil':l.code==='es'?'Inicio':'Home'}`}>{l.short}</a>)}</nav>
+   <nav class="language-switcher" aria-label={text.language}>{languages.map(l=><a href={alternatePath(l.code)} lang={l.code} hreflang={l.code} aria-current={l.code===lang?'page':undefined} aria-label={alternates.length?l.name:`${l.name} — ${l.code==='fr'?'Accueil':l.code==='es'?'Inicio':'Home'}`}>{l.short}</a>)}</nav>
   </header>
   <main id="main"><slot/></main>
   <footer class="site-footer"><div class="wrap footer-grid"><div><a class="footer-brand" href={language.home}>PUBLIC DOMAIN PULP.</a><p>{text.source}<br/>{text.genre}<br/>{text.new}</p></div><nav aria-label={text.footer}>{localizedNav.map(([label,href])=><a href={href}>{label}</a>)}<a href="/friends/">{text.friends}</a></nav><div><p class="eyebrow">{text.stay}</p><a class="footer-link" href="/community/#subscribe">{text.join} →</a><br/><a class="footer-link" href={site.newsletter}>Public Domain Pulp on Substack ↗</a><p class="fine">{text.ai}<br/><a href="/about/#process">{text.process}</a></p></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Public Domain Pulp</span><div><a href="/privacy/">{text.privacy}</a><a href="/accessibility/">{text.accessibility}</a><a href="/contact/">{text.contact}</a></div></div></footer>

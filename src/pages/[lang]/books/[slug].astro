@@ -12,7 +12,7 @@ const french=sample.language==='fr';
 const copy=french?{excerpt:'Lire un extrait',by:'Par',heading:'Extrait du début du livre',end:'Fin de cet extrait.',home:'Tous nos livres',edition:'Édition française',series:sample.book==='taas'?'Le Matelot et mademoiselle':'Tales from Calder City',original:'Titre original',description:'Découvrez le début de'}:{excerpt:'Lee un fragmento',by:'De',heading:'Un fragmento del comienzo',end:'Fin del fragmento.',home:'Todos nuestros libros',edition:'Edición en español',series:sample.book==='taas'?'El marinero y la corista':'Tales from Calder City',original:'Título original',description:'Descubre el comienzo de'};
 const original=sample.book==='taas'?'There’s Always Another Ship':'A Good Man to Know';
 ---
-<Layout title={`${sample.title} — ${copy.excerpt}`} description={`${copy.description} ${sample.title}, ${sample.author}. ${copy.edition}.`}>
+<Layout image={cover?.src} title={`${sample.title} — ${sample.author} · ${copy.excerpt}`} description={`${copy.description} ${sample.title}, ${sample.author}. ${copy.edition}.`}>
  <section class:list={['section','wrap','translated-book',cover&&'with-cover']}>
   {cover&&<div class="translated-cover"><img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} fetchpriority="high"/></div>}<div class="translated-copy">
   <p class="eyebrow">{copy.edition} · {copy.series}</p>

@@ -7,10 +7,11 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1",
     "build": "node scripts/check-content.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1",
-    "test": "node scripts/check-site.mjs",
+    "test": "node scripts/check-site.mjs && node scripts/tests/multilingual-seo.mjs",
     "check:launch": "node scripts/check-content.mjs --launch",
     "check:content": "node scripts/check-content.mjs",
-    "cms": "BIND_HOST=127.0.0.1 decap-server"
+    "cms": "BIND_HOST=127.0.0.1 decap-server",
+    "test:seo": "node scripts/tests/multilingual-seo.mjs"
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.2.8",
