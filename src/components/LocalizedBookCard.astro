@@ -1,0 +1,28 @@
+---
+import {entryPoints} from '../data/entry-points';
+import {localizedBook,type HomeLanguage} from '../data/localized-books';
+import agmk from '../../content/features/wednesdays-with-wes.json';
+const {book,novella,lang}=Astro.props;
+const fr=lang==='fr';
+const slug=book?.slug||(novella==='taas'?'theres-always-another-ship':'a-good-man-to-know');
+const localized=localizedBook(slug,lang as HomeLanguage);
+const title=localized.title||book?.title;
+const cover=localized.cover|| (book?{src:book.cover,width:book.coverWidth,height:book.coverHeight}:novella==='taas'?{src:'/covers/theres-always-another-ship.webp',width:800,height:1280}:{src:agmk.promoImage,width:agmk.promoImageWidth,height:agmk.promoImageHeight});
+const status=book?.status||'novella';
+const labels=fr?{available:'Disponible en anglais',preorder:'Précommande en anglais',forthcoming:'À paraître en anglais','in-development':'En préparation',novella:'Nouvelle indépendante'}:{available:'Disponible en inglés',preorder:'Reserva en inglés',forthcoming:'Próximamente en inglés','in-development':'En preparación',novella:'Novela corta independiente'};
+const author=book?.author||(novella==='taas'?'Samara Bellingham':'Wes Hamilton');
+const entry=!!novella||entryPoints.some(item=>item.slug===slug);
+---
+<article class="book-card" data-book={slug}>
+ <a class="cover-link" href={localized.url} hreflang={localized.hasPreview?lang:'en'} aria-label={`${fr?'Découvrir':'Descubre'} ${title}`}>
+  {cover.src?<img src={cover.src} width={cover.width} height={cover.height} alt={localized.cover?.alt||`${title} — ${fr?'couverture anglaise':'cubierta en inglés'}`} loading="lazy" decoding="async"/>:<span class="book-title-panel"><span>Calder City / {fr?'Livre':'Libro'} {book.order}</span><strong>{title}</strong><span>{author}</span></span>}
+ </a>
+ <div class="book-meta"><span class:list={['status',status]}>{labels[status as keyof typeof labels]||labels.forthcoming}</span></div>
+ <h3><a href={localized.url} hreflang={localized.hasPreview?lang:'en'}>{title}</a></h3><p class="byline">{author}</p><p class="card-hook">{localized.teaser}</p>
+ {!localized.hasPreview&&<p class="edition-coming-soon">{fr?'Édition française à venir':'Edición en español: próximamente'}</p>}
+ {localized.hasPreview&&<p class="fine">{fr?'Extrait disponible en français.':'Fragmento disponible en español.'}</p>}
+ {!localized.cover&&cover.src&&<p class="fine">{fr?'Couverture de l’édition anglaise.':'Cubierta de la edición en inglés.'}</p>}
+ {entry&&<p class="fine">{fr?'Titre de découverte Kindle à 0,99 $US, ou au prix le plus bas disponible dans votre marché.':'Título de entrada en Kindle por 0,99 US$, o al precio más bajo disponible en tu mercado.'}</p>}
+ <a class="text-link" href={localized.url} hreflang={localized.hasPreview?lang:'en'}>{localized.hasPreview?(fr?'Lire un extrait':'Lee un fragmento'):(fr?'Découvrir le livre (en anglais)':'Descubre el libro (en inglés)')} →</a>
+</article>
+<style>.edition-coming-soon{font-weight:600;color:var(--red);font-size:16px}</style>

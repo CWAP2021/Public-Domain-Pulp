@@ -1,0 +1,18 @@
+---
+import {seriesBooks} from '../data/catalog';
+import LocalizedBookCard from './LocalizedBookCard.astro';
+const {lang,seriesId}=Astro.props;
+const fr=lang==='fr';
+const copy={
+ 'jane-chronicles':{id:'jane-trilogy',slug:'the-jane-chronicles',title:fr?'La trilogie de Jane.':'La trilogía de Jane.',eyebrow:fr?'Trois romans · Samara Bellingham':'Tres novelas · Samara Bellingham',intro:fr?'Jane Porter traverse six siècles et se découvre un avenir qui lui appartient. Les trois romans sont disponibles en anglais. Commencez par Tomorrow ; A Wilder Tomorrow conclut la trilogie.':'Jane Porter cruza seis siglos y descubre un futuro propio. Las tres novelas están disponibles en inglés. Empieza por Tomorrow; A Wilder Tomorrow cierra la trilogía.'},
+ 'sailor-showgirl':{id:'sailor-showgirl',slug:'the-sailor-and-the-showgirl',title:'The Sailor & the Showgirl.',eyebrow:fr?'Romance, comédie et crime · Samara Bellingham':'Romance, comedia y crimen · Samara Bellingham',intro:fr?'Sur les quais de Long Beach, Betty Boop et Popeye trouvent l’amour, la musique et les ennuis. Les romans sont présentés dans l’ordre de publication. My Blue Heaven précède Twenty-Five Dollars a Night dans la chronologie ; Catalina poursuit la série.':'En los muelles de Long Beach, Betty Boop y Popeye encuentran amor, música y problemas. Las novelas se presentan en orden de publicación. My Blue Heaven es la precuela de Twenty-Five Dollars a Night; Catalina continúa la serie.'},
+ 'the-magic-library-club':{id:'magic-library-club',slug:'the-magic-library-club',title:'The Magic Library Club.',eyebrow:fr?'Public Domain Pulp jeunesse':'Public Domain Pulp para niños',intro:fr?'Quatre enfants, une bibliothèque de petite ville et des aventures bien au-delà des rayonnages. La porte verte de M. Bridger ouvre sur une collection extraordinaire. The Hottest Day of the Year est disponible en anglais, sur Kindle et en livre papier.':'Cuatro niños, una biblioteca de pueblo y aventuras mucho más allá de sus estantes. La puerta verde del señor Bridger da acceso a una colección extraordinaria. The Hottest Day of the Year está disponible en inglés, en Kindle y en papel.'}
+}[seriesId as 'jane-chronicles'|'sailor-showgirl'|'the-magic-library-club'];
+const titles=seriesBooks(seriesId);
+---
+<section class:list={['section','wrap','trilogy-feature',seriesId==='sailor-showgirl'&&'sailor-feature',seriesId==='the-magic-library-club'&&'kids-feature']} id={copy.id} aria-labelledby={`${copy.id}-heading-${lang}`}>
+ <div class="section-heading"><div><p class="eyebrow">{copy.eyebrow}</p><h2 id={`${copy.id}-heading-${lang}`}>{copy.title}</h2><p>{copy.intro}</p></div><a class="button" href={`/series/${copy.slug}/`} hreflang="en">{fr?'Explorer la série (en anglais)':'Explora la serie (en inglés)'} →</a></div>
+ <div class="book-grid trilogy-grid">{titles.map(book=><LocalizedBookCard book={book} lang={lang}/>)}{seriesId==='sailor-showgirl'&&<LocalizedBookCard novella="taas" lang={lang}/>}</div>
+ <slot/>
+</section>
+<style>.sailor-feature{border-top-color:#a34b33}.kids-feature{border-top-color:#263c37}</style>
